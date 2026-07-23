@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Barnameriz</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barnameriz">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0a0a0c; --bg-mid:#151517; --card:#1c1c1f; --card-hi:#26262a;
+    --accent:#e6e6ea; --accent-dark:#b9b9c0;
+    --done1:#dcdce0; --done2:#a9a9ae;
+    --rose:#c1504d; --rose-dark:#9c3e3c;
+    --text:#f1f1f3; --text-dim:#9a9aa2; --text-dim2:#68686f;
+    --shadow-d: rgba(0,0,0,0.6); --shadow-l: rgba(255,255,255,0.04);
+    --glow1:#202024; --glow2:#1a1a1d;
+    --badge-bg1:#141416; --badge-bg2:#0c0c0e;
+    --col-long-1:#3c3c42; --col-long-2:#222226;
+    --col-short-1:#54545c; --col-short-2:#2c2c30;
+    --select-arrow:#9a9aa2;
+  }
+  body.theme-light{
+    --bg-deep:#eeeef1; --bg-mid:#e4e4e9; --card:#f4f4f8; --card-hi:#ffffff;
+    --accent:#1c1c1f; --accent-dark:#38383e;
+    --done1:#3a3a40; --done2:#6a6a72;
+    --rose:#c1504d; --rose-dark:#9c3e3c;
+    --text:#1c1c1f; --text-dim:#63636b; --text-dim2:#8f8f97;
+    --shadow-d: rgba(30,30,40,0.12); --shadow-l: rgba(255,255,255,0.9);
+    --glow1:#ffffff; --glow2:#f4f4f7;
+    --badge-bg1:#ffffff; --badge-bg2:#f0f0f4;
+    --col-long-1:#3c3c42; --col-long-2:#222226;
+    --col-short-1:#6a6a72; --col-short-2:#4a4a52;
+    --select-arrow:#63636b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(circle at 15% -10%, var(--glow1) 0%, transparent 45%),
+      radial-gradient(circle at 100% 5%, var(--glow2) 0%, transparent 40%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg-mid) 60%, var(--bg-deep));
+    color:var(--text); min-height:100vh; overflow-x:hidden; user-select:none;
+    transition:background .25s ease, color .25s ease;
+  }
+  input, textarea, select, button{ font-family:inherit; }
+  .app{ max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; padding-bottom:90px; position:relative; }
+  svg.ic{ width:20px; height:20px; display:block; }
+
+  /* ===== Top bar: date + title + clock ===== */
+  .topbar{ display:flex; flex-direction:column; gap:8px; margin:14px 14px 10px; }
+  .topbar-clock{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:linear-gradient(160deg,var(--card-hi),var(--card));
+    border-radius:16px; padding:11px 16px;
+    box-shadow:6px 6px 14px var(--shadow-d), -5px -5px 12px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .topbar-clock .tc-date{ text-align:right; flex:none; }
+  .topbar-clock .tc-date .d1{ font-size:11px; color:var(--text); font-weight:600; }
+  .topbar-clock .tc-date .d2{ font-family:'Rajdhani',sans-serif; font-size:10px; color:var(--text-dim2); margin-top:1px; letter-spacing:0.3px; }
+  .topbar-clock .tc-weekday{ flex:1; text-align:center; font-size:13.5px; font-weight:700; color:var(--text); }
+  .topbar-clock .tc-time{ flex:none; font-family:'Rajdhani',sans-serif; font-size:18px; font-weight:700; letter-spacing:0.5px; color:var(--accent); }
+
+  .topbar-controls{ display:flex; align-items:center; gap:8px; }
+  .topbar-icon-btn{
+    flex:none; width:40px; height:40px; border:none; border-radius:13px;
+    background:linear-gradient(160deg,var(--card-hi),var(--card)); color:var(--text-dim);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:5px 5px 12px var(--shadow-d), -4px -4px 10px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .topbar-icon-btn svg{ width:18px; height:18px; }
+  .topbar-icon-btn.active{ color:var(--accent); }
+
+  .title-badge{
+    flex:1; min-width:0; text-align:center;
+    background:linear-gradient(160deg,var(--card-hi),var(--card));
+    border-radius:14px; padding:10px 14px;
+    box-shadow:6px 6px 14px var(--shadow-d), -5px -5px 12px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.04);
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    white-space:nowrap; overflow:hidden;
+  }
+  .title-badge svg{width:15px; height:15px; flex:none; color:var(--accent);}
+  .title-badge .tb-text{font-size:12.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis;}
+  .title-badge .tb-badge{font-size:10.5px; color:var(--text-dim2); flex:none; margin-right:2px;}
+
+  .card3d{
+    background:linear-gradient(160deg,var(--card-hi),var(--card));
+    border-radius:22px;
+    box-shadow:10px 10px 22px var(--shadow-d), -8px -8px 18px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .card3d:active{ transform:translateY(2px); box-shadow:5px 5px 12px var(--shadow-d), -4px -4px 10px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05); }
+
+  main{padding:6px 16px 20px; flex:1;}
+  .section{display:none; animation:fadein .35s ease;}
+  .section.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);}}
+
+  .input-row{ display:flex; gap:8px; padding:10px; margin-bottom:10px; }
+  .input-row input, .input-row textarea, .input-row select{
+    flex:1; background:var(--bg-deep); border:none; border-radius:14px; padding:13px 14px;
+    color:var(--text); font-size:15px;
+    box-shadow:inset 4px 4px 8px rgba(0,0,0,0.55), inset -3px -3px 6px rgba(255,255,255,0.02); outline:none;
+  }
+  .input-row input::placeholder, textarea::placeholder{color:var(--text-dim2);}
+  .qty-input{max-width:64px; text-align:center; flex:none !important;}
+  select{ appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%239a9aa2' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>"); background-repeat:no-repeat; background-position:left 10px center; background-size:18px; padding-left:32px !important; flex:0 0 128px !important; font-size:12.5px !important;}
+
+  .btn-add{
+    width:48px; height:48px; flex:none; border:none; border-radius:14px;
+    background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-size:22px; font-weight:900;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:5px 5px 12px var(--shadow-d), -3px -3px 8px rgba(255,255,255,0.03), inset 0 1px 1px rgba(255,255,255,0.5);
+    transition:transform .12s;
+  }
+  .btn-add:active{transform:translateY(3px) scale(.95); box-shadow:2px 2px 6px var(--shadow-d);}
+
+  .suggest-wrap{ display:flex; flex-wrap:wrap; gap:7px; padding:0 4px 14px; }
+  .suggest-chip{
+    border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.03); color:var(--text-dim);
+    border-radius:12px; padding:7px 12px; font-size:12.5px; display:flex; align-items:center; gap:5px;
+  }
+  .suggest-chip svg{width:13px; height:13px;}
+  .suggest-chip:active{background:rgba(255,255,255,0.08); transform:scale(.96);}
+
+  .item{ display:flex; align-items:center; gap:10px; padding:14px 14px; margin-bottom:10px; }
+  .check{
+    width:30px; height:30px; flex:none; border-radius:10px; background:var(--bg-deep);
+    box-shadow:inset 3px 3px 6px rgba(0,0,0,0.6), inset -2px -2px 5px rgba(255,255,255,0.02);
+    display:flex; align-items:center; justify-content:center; font-size:16px;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; transform-style:preserve-3d;
+  }
+  .check.done{
+    background:linear-gradient(160deg,var(--done1),var(--done2));
+    box-shadow:3px 3px 8px var(--shadow-d), inset 0 1px 1px rgba(255,255,255,0.5);
+    transform:rotateY(360deg) scale(1.05); color:#1c1c1f;
+  }
+  .item-name{flex:1; font-size:15.5px; font-weight:500; word-break:break-word;}
+  .item-name.done{color:var(--text-dim2); text-decoration:line-through;}
+  .item-name.failed{color:var(--rose); text-decoration:line-through;}
+
+  .status-btns{ display:flex; gap:6px; flex:none; }
+  .status-btn{
+    width:30px; height:30px; flex:none; border:none; border-radius:10px; background:var(--bg-deep); color:var(--text-dim2);
+    box-shadow:inset 3px 3px 6px rgba(0,0,0,0.6), inset -2px -2px 5px rgba(255,255,255,0.02);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s, box-shadow .2s;
+  }
+  .status-btn svg{ width:16px; height:16px; }
+  .status-btn.done-btn.active{
+    background:linear-gradient(160deg,#7fd39a,#4caf74); color:#0d2417;
+    box-shadow:3px 3px 8px var(--shadow-d), inset 0 1px 1px rgba(255,255,255,0.5); transform:scale(1.06);
+  }
+  .status-btn.failed-btn.active{
+    background:linear-gradient(160deg,#e0827f,#c1504d); color:#2c0d0c;
+    box-shadow:3px 3px 8px var(--shadow-d), inset 0 1px 1px rgba(255,255,255,0.5); transform:scale(1.06);
+  }
+  .chip .status-btn{ width:21px; height:21px; border-radius:7px; }
+  .chip .status-btn svg{ width:12px; height:12px; }
+  .chip-name.failed{ color:var(--rose); text-decoration:line-through; }
+  .item-qty{font-size:12.5px; color:var(--text-dim); background:rgba(255,255,255,0.04); padding:3px 9px; border-radius:10px; flex:none;}
+  .btn-del{
+    width:32px; height:32px; flex:none; border:none; border-radius:10px;
+    background:rgba(193,80,77,0.14); color:var(--rose); font-size:15px; box-shadow:2px 2px 6px rgba(0,0,0,0.4);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btn-del:active{transform:scale(.9);}
+  .move-btns{ display:flex; flex-direction:column; gap:2px; flex:none; }
+  .move-btns button{
+    width:22px; height:16px; border:none; border-radius:5px; background:rgba(255,255,255,0.05); color:var(--text-dim);
+    font-size:9px; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  .move-btns button:disabled{opacity:0.25;}
+  .move-btns button:active:not(:disabled){background:rgba(255,255,255,0.14);}
+
+  .empty{ text-align:center; color:var(--text-dim2); font-size:13.5px; padding:30px 10px; line-height:1.9; }
+  .empty .emoji{font-size:34px; display:block; margin-bottom:6px;}
+
+  .alarm-btn, .alarm-pill{
+    flex:none; border:none; border-radius:9px; display:flex; align-items:center; gap:3px;
+    background:rgba(255,255,255,0.05); color:var(--text-dim); font-size:11px; padding:5px 7px; font-family:'Rajdhani',sans-serif; font-weight:600;
+  }
+  .alarm-pill{ background:rgba(230,230,234,0.12); color:var(--accent); }
+  .alarm-pill .ac{ color:var(--rose); margin-right:2px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif; }
+  .alarm-edit{ display:flex; gap:4px; align-items:center; flex:none; flex-wrap:wrap; }
+  .alarm-edit input{
+    background:var(--bg-deep); border:none; border-radius:9px; padding:5px 6px; color:var(--text);
+    font-family:'Rajdhani',sans-serif; font-size:11.5px;
+  }
+  .alarm-edit input[type="time"]{width:76px;}
+  .alarm-edit input[type="datetime-local"]{width:150px;}
+  .alarm-edit button{ border:none; border-radius:8px; padding:5px 8px; background:rgba(230,230,234,0.15); color:var(--accent); font-size:11px; }
+
+  .daily-card{ padding:14px; margin-bottom:10px; }
+  .task-main-row{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .task-main-row .item-name{ min-width:60px; }
+  .chip-add-btn{
+    flex:none; width:26px; height:26px; border:none; border-radius:8px; background:rgba(255,255,255,0.05); color:var(--text-dim);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chips-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06); }
+  .chip{ display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.22); border-radius:12px; padding:6px 9px 6px 6px; }
+  .chip .check{ width:20px; height:20px; font-size:11px; border-radius:6px; }
+  .chip .chip-name{ font-size:12.5px; font-weight:500; }
+  .chip .chip-name.done{ color:var(--text-dim2); text-decoration:line-through; }
+  .chip .btn-del{ width:20px; height:20px; font-size:10px; }
+  .chip .alarm-btn, .chip .alarm-pill{ padding:3px 6px; font-size:10px; }
+  .chip-add-row{ display:flex; gap:6px; width:100%; margin-top:2px; }
+  .chip-add-row input{
+    flex:1; background:rgba(0,0,0,0.25); border:none; border-radius:11px; padding:8px 11px; color:var(--text);
+    font-size:13px; outline:none;
+  }
+  .chip-add-row button{ flex:none; border:none; border-radius:11px; padding:0 13px; background:rgba(255,255,255,0.08); color:var(--accent); font-weight:700; font-size:15px; }
+
+  .eng-panel{ margin-top:10px; }
+  .eng-fetch-btn{
+    width:100%; border:none; border-radius:14px; padding:12px; background:rgba(230,230,234,0.08); color:var(--accent);
+    font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .eng-fetch-btn:disabled{opacity:.5;}
+  .eng-fetch-btn svg{width:16px; height:16px;}
+  .eng-err{ color:var(--rose); font-size:12px; text-align:center; padding:6px; }
+  .eng-title{ font-size:11.5px; color:var(--text-dim2); font-weight:700; margin:10px 0 6px; }
+  .eng-word-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .eng-word{ background:rgba(0,0,0,0.2); border-radius:10px; padding:7px 9px; }
+  .eng-word .en{ font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; color:var(--accent); }
+  .eng-word .ph{ font-size:11px; color:#c8973f; margin-top:1px; }
+  .eng-word .fa{ font-size:11px; color:var(--text-dim); margin-top:1px; }
+  .eng-sentence{ background:rgba(0,0,0,0.2); border-radius:10px; padding:8px 10px; margin-bottom:6px; }
+  .eng-sentence .en{ font-family:'Rajdhani',sans-serif; font-size:13px; color:var(--text); }
+  .eng-sentence .ph{ font-size:11.5px; color:#c8973f; margin-top:2px; }
+  .eng-sentence .fa{ font-size:11.5px; color:var(--text-dim); margin-top:3px; }
+  .eng-refresh{ display:block; margin:10px auto 0; border:none; background:transparent; color:var(--text-dim2); font-size:11px; }
+
+  .table-cols{display:flex; flex-direction:column; gap:16px;}
+  .table-col{flex:1; min-width:0; display:flex; flex-direction:column; padding:14px;}
+  .table-list-box{ height:20vh; max-height:20vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 6px 2px 2px; margin:0 -6px 0 -2px; border-radius:14px; }
+  .table-list-box::-webkit-scrollbar{ width:5px; }
+  .table-list-box::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.12); border-radius:5px; }
+  .daily-list-box{ max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 2px 2px; margin:0 -2px; }
+  .period-toggle{ display:flex; gap:6px; padding:6px; }
+  .period-btn{ flex:1; border:none; border-radius:12px; padding:9px 4px; background:transparent; color:var(--text-dim); font-size:12.5px; font-weight:700; }
+  .period-btn.active{ background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; }
+  .an-period-summary{ text-align:center; font-size:11.5px; color:var(--text-dim); margin:-4px 0 6px; }
+  .week-chart.dense{ gap:2px; }
+  .week-bar-wrap.mini{ gap:0; }
+  .week-bar-wrap.mini .week-bar-track{ width:7px; height:64px; }
+  .eng-link{ display:block; text-align:center; margin-top:10px; padding:10px; border-radius:12px; background:rgba(230,230,234,0.08); color:var(--accent); font-size:12.5px; font-weight:700; text-decoration:none; }
+  .col-head{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    text-align:center; font-size:14px; font-weight:700; letter-spacing:0.2px;
+    padding:10px; border-radius:14px; margin-bottom:10px; color:#f1f1f3;
+  }
+  .col-head svg{width:16px; height:16px;}
+  .col-head.long{background:linear-gradient(160deg,var(--col-long-1),var(--col-long-2)); box-shadow:4px 4px 10px var(--shadow-d);}
+  .col-head.short{background:linear-gradient(160deg,var(--col-short-1),var(--col-short-2)); box-shadow:4px 4px 10px var(--shadow-d);}
+  .table-col .item{padding:11px; margin-bottom:8px; flex-wrap:wrap;}
+  .table-col .item-name{font-size:13.5px;}
+  .table-col .check{width:24px; height:24px; font-size:12px; border-radius:8px;}
+  .table-col .btn-del{width:26px; height:26px; font-size:12px;}
+  .table-col .input-row{padding:6px 0; flex-wrap:wrap;}
+  .table-col .input-row input{font-size:13px; padding:10px;}
+  .table-col .input-row select{font-size:11.5px !important; flex:0 0 100px !important; padding:10px 10px 10px 26px !important; background-position:left 6px center;}
+  .table-col .btn-add{width:40px; height:40px; font-size:18px;}
+
+  /* ===== Folders (short/long term) ===== */
+  .folder-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px 8px; flex-wrap:wrap; }
+  .folder-manage-btn{ border:none; border-radius:10px; padding:7px 11px; background:rgba(255,255,255,0.05); color:var(--text-dim); font-size:11.5px; font-weight:700; }
+  .folder-manage-btn.on{ background:rgba(230,230,234,0.16); color:var(--accent); }
+  .view-toggle{ display:flex; gap:3px; background:rgba(255,255,255,0.04); border-radius:11px; padding:3px; }
+  .view-toggle-btn{ border:none; background:transparent; color:var(--text-dim2); font-size:11px; font-weight:700; padding:6px 9px; border-radius:8px; }
+  .view-toggle-btn.active{ background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; }
+  .folder-manage-panel{ margin:0 0 10px; padding:10px; border-radius:14px; background:rgba(0,0,0,0.2); }
+  .folder-manage-row{ display:flex; align-items:center; gap:6px; padding:8px 9px; border-radius:10px; background:rgba(255,255,255,0.03); margin-bottom:6px; }
+  .folder-manage-row .fname{ flex:1; font-size:12.5px; }
+  .folder-manage-row .fcnt{ font-size:10.5px; color:var(--text-dim2); flex:none; }
+  .folder-manage-row .btn-edit, .folder-manage-row .btn-del{ flex:none; }
+  .folder-manage-empty{ font-size:11.5px; color:var(--text-dim2); text-align:center; padding:6px 0 10px; }
+  .folder-add-row{ display:flex; gap:6px; }
+  .folder-add-row input{ flex:1; background:var(--bg-deep); border:none; border-radius:10px; padding:9px 11px; color:var(--text); font-size:12.5px; outline:none; box-shadow:inset 3px 3px 7px rgba(0,0,0,0.5); }
+  .folder-add-row button{ width:36px; height:36px; flex:none; border:none; border-radius:10px; background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-weight:900; font-size:17px; }
+  .folder-select{ font-size:11.5px !important; flex:0 0 96px !important; padding:10px 10px 10px 26px !important; background-position:left 6px center; }
+
+  .folder-group{ margin-bottom:10px; }
+  .folder-head{ display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.045); }
+  .folder-head .chev{ font-size:11px; color:var(--text-dim2); transition:transform .2s; flex:none; }
+  .folder-head.open .chev{ transform:rotate(90deg); }
+  .folder-head .fi{ flex:1; font-size:12.5px; font-weight:700; }
+  .folder-head .fc{ font-size:10.5px; color:var(--text-dim2); flex:none; }
+  .folder-body{ padding:8px 2px 2px; }
+  .folder-noname{ color:var(--text-dim); }
+
+  .folder-tabs{ display:flex; gap:6px; overflow-x:auto; padding:0 2px 10px; -webkit-overflow-scrolling:touch; }
+  .folder-tab{ flex:none; border:none; border-radius:11px; padding:7px 13px; font-size:11.5px; font-weight:700; background:rgba(255,255,255,0.04); color:var(--text-dim); white-space:nowrap; }
+  .folder-tab.active{ background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; }
+  .cal-toggle-btn{ flex:none; width:40px; height:40px; border:none; border-radius:12px; background:rgba(255,255,255,0.06); color:var(--text-dim); display:flex; align-items:center; justify-content:center; }
+  .cal-toggle-btn svg{width:17px; height:17px;}
+  .cal-toggle-btn.on{ background:rgba(230,230,234,0.16); color:var(--accent); }
+  .cal-reveal{ display:flex; gap:6px; padding:0 0 8px; }
+  .cal-reveal input{
+    flex:1; background:linear-gradient(160deg,var(--card-hi),var(--card)); border:1px solid rgba(255,255,255,0.04); border-radius:11px;
+    padding:9px 11px; color:var(--text); font-size:12.5px;
+    box-shadow:6px 6px 14px var(--shadow-d), -5px -5px 12px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .folder-add-btn{
+    width:100%; border:1.5px dashed rgba(255,255,255,0.14); background:transparent; color:var(--text-dim);
+    border-radius:14px; padding:10px; font-size:12.5px; margin-bottom:10px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .folder-add-btn svg{width:14px; height:14px;}
+  .folder-add-form{ display:flex; gap:6px; margin-bottom:10px; }
+  .folder-add-form input{
+    flex:1; background:var(--bg-deep); border:none; border-radius:12px; padding:10px 12px; color:var(--text);
+    font-size:12.5px; box-shadow:inset 3px 3px 7px rgba(0,0,0,0.55); outline:none;
+  }
+  .folder-add-form button{ flex:none; border:none; border-radius:12px; padding:0 12px; background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-weight:800; font-size:12px; }
+  .folder-block{margin-bottom:10px;}
+  .folder-head{ display:flex; align-items:center; gap:8px; padding:11px 12px; cursor:pointer; }
+  .folder-head svg{width:15px; height:15px; color:var(--text-dim);}
+  .folder-head .fname{flex:1; font-size:13.5px; font-weight:700;}
+  .folder-head .fbadge{font-size:11px; color:var(--text-dim2); background:rgba(255,255,255,0.04); padding:2px 8px; border-radius:8px;}
+  .folder-tasks{padding:8px 8px 2px 20px;}
+  .folder-mini-add{display:flex; gap:6px; padding:0 8px 10px 20px;}
+  .folder-mini-add input{
+    flex:1; background:rgba(0,0,0,0.25); border:none; border-radius:11px; padding:8px 11px; color:var(--text);
+    font-size:12.5px; outline:none;
+  }
+  .folder-mini-add button{ flex:none; border:none; border-radius:11px; padding:0 12px; background:rgba(255,255,255,0.08); color:var(--accent); font-weight:700; }
+  .expand-btn{
+    width:26px; height:26px; flex:none; border:none; border-radius:8px; background:rgba(255,255,255,0.05);
+    color:var(--text-dim); font-size:13px; display:flex; align-items:center; justify-content:center; transition:transform .2s;
+  }
+  .expand-btn.open{transform:rotate(90deg); color:var(--accent);}
+
+  /* ===== Notes ===== */
+  .note-form{padding:16px; margin-bottom:16px; display:flex; flex-direction:column; gap:12px;}
+  .field-label{ font-size:11px; color:var(--text-dim2); font-weight:700; padding:0 2px; }
+  .note-form .title-input{
+    background:var(--bg-deep); border:none; border-radius:14px;
+    padding:12px 14px; color:var(--text); font-size:15.5px; font-weight:700; outline:none;
+    box-shadow:inset 4px 4px 8px rgba(0,0,0,0.55), inset -3px -3px 6px rgba(255,255,255,0.02);
+  }
+  .note-form .title-input::placeholder{color:var(--text-dim2); font-weight:600;}
+  .note-form textarea{
+    background:var(--bg-deep); border:none; border-radius:14px;
+    padding:12px 14px; color:var(--text);
+    font-size:14px; line-height:1.85; min-height:120px; resize:vertical; outline:none;
+    box-shadow:inset 4px 4px 8px rgba(0,0,0,0.55), inset -3px -3px 6px rgba(255,255,255,0.02);
+  }
+  .note-form textarea::placeholder{color:var(--text-dim2);}
+  .note-btn-row{ display:flex; align-items:stretch; gap:8px; }
+  .note-action-btn{
+    flex:1; border:none; border-radius:14px; padding:11px 6px; background:var(--bg-deep); color:var(--text-dim);
+    font-size:11.5px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    box-shadow:4px 4px 9px rgba(0,0,0,0.5), -3px -3px 7px rgba(255,255,255,0.02); position:relative;
+  }
+  .note-action-btn svg{width:17px; height:17px;}
+  .note-action-btn.on{ background:linear-gradient(160deg,var(--card-hi),var(--card)); color:var(--accent); box-shadow:inset 2px 2px 5px rgba(0,0,0,0.35), inset -1px -1px 3px rgba(255,255,255,0.03); }
+  .note-color-indicator{
+    position:absolute; top:7px; left:7px; width:9px; height:9px; border-radius:50%;
+    background:rgba(255,255,255,0.14); box-shadow:inset 0 1px 1px rgba(255,255,255,0.3);
+  }
+  .note-reveal{ animation:fadein .25s ease; }
+  .note-form input[type="datetime-local"]{
+    width:100%; background:linear-gradient(160deg,var(--card-hi),var(--card)); border:1px solid rgba(255,255,255,0.04); border-radius:12px; padding:10px 12px;
+    color:var(--text); font-size:13px; box-shadow:6px 6px 14px var(--shadow-d), -5px -5px 12px var(--shadow-l), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .save-note{
+    border:none; border-radius:14px; padding:13px; margin-top:2px;
+    background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-weight:800; font-size:14.5px;
+    box-shadow:4px 4px 10px var(--shadow-d), inset 0 1px 1px rgba(255,255,255,0.5);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .save-note svg{width:16px; height:16px;}
+  .save-note:active{transform:translateY(2px);}
+  .note-card{padding:16px; margin-bottom:12px; position:relative;}
+  .note-header{ display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+  .note-dot{
+    width:15px; height:15px; border-radius:50%; flex:none; background:rgba(255,255,255,0.14);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.3), 1px 1px 3px rgba(0,0,0,0.4);
+  }
+  .note-dot.c-rose{background:#c1504d;}
+  .note-dot.c-amber{background:#c8973f;}
+  .note-dot.c-green{background:#5fa877;}
+  .note-dot.c-blue{background:#5f8fc7;}
+  .note-dot.c-purple{background:#9670c7;}
+  .note-title{font-size:15.5px; font-weight:700; flex:1; word-break:break-word;}
+  .note-text{font-size:13.5px; color:var(--text-dim); line-height:1.85; white-space:pre-wrap; word-break:break-word;}
+  .note-footer{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; flex-wrap:wrap; gap:8px; }
+  .note-time{ font-family:'Rajdhani',sans-serif; font-size:11px; color:var(--text-dim2); background:rgba(255,255,255,0.04); padding:3px 9px; border-radius:10px; }
+  .note-reminder{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; padding:5px 9px; border-radius:9px; background:rgba(230,230,234,0.12); color:var(--accent); font-family:'Rajdhani',sans-serif; }
+  .note-reminder svg{width:12px; height:12px;}
+  .note-reminder.past{background:rgba(255,255,255,0.04); color:var(--text-dim2);}
+  .note-card .btn-del{position:absolute; top:15px; left:15px;}
+
+  /* ===== Analytics ===== */
+  .an-date-card{ padding:20px; text-align:center; margin-bottom:14px; }
+  .an-date-card .wd{ font-size:15px; font-weight:700; }
+  .an-date-card .d{ font-size:12.5px; color:var(--text-dim); margin-top:4px; }
+  .an-date-card .g{ font-family:'Rajdhani',sans-serif; font-size:11px; color:var(--text-dim2); margin-top:2px; }
+  .ring-wrap{ display:flex; justify-content:center; padding:10px 0 6px; }
+  .ring{ width:150px; height:150px; border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; }
+  .ring-inner{
+    width:112px; height:112px; border-radius:50%; background:linear-gradient(160deg,var(--card-hi),var(--card));
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:inset 3px 3px 8px rgba(0,0,0,0.5);
+  }
+  .ring-inner .pct{ font-family:'Rajdhani',sans-serif; font-size:26px; font-weight:700; color:var(--accent); }
+  .ring-inner .lbl{ font-size:10.5px; color:var(--text-dim2); margin-top:2px; }
+  .streak-row{ display:flex; justify-content:center; gap:22px; padding:14px 0 6px; }
+  .streak-item{ text-align:center; }
+  .streak-item .num{ font-family:'Rajdhani',sans-serif; font-size:19px; font-weight:700; color:var(--text); }
+  .streak-item .lbl{ font-size:10.5px; color:var(--text-dim2); margin-top:2px; }
+  .week-chart{ display:flex; justify-content:space-between; align-items:flex-end; padding:16px 6px 4px; height:100px; }
+  .week-bar-wrap{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; }
+  .week-bar-track{ width:16px; height:64px; background:rgba(255,255,255,0.05); border-radius:8px; display:flex; align-items:flex-end; overflow:hidden; }
+  .week-bar-fill{ width:100%; background:linear-gradient(180deg,#f2f2f4,var(--accent)); border-radius:8px 8px 0 0; }
+  .week-bar-wrap .wl{ font-size:10px; color:var(--text-dim2); }
+  .an-list-item{ display:flex; align-items:center; gap:9px; padding:11px 14px; margin-bottom:8px; }
+  .an-list-item .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+  .an-list-item .dot.on{ background:var(--accent); }
+  .an-list-item .dot.off{ background:rgba(255,255,255,0.12); }
+  .an-list-item .nm{ flex:1; font-size:13.5px; }
+  .an-list-item .nm.off{ color:var(--text-dim2); }
+
+  /* ===== Calendar ===== */
+  .cal-card{ padding:16px; }
+  .cal-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .cal-nav button{ width:34px; height:34px; border:none; border-radius:10px; background:rgba(255,255,255,0.06); color:var(--text); display:flex; align-items:center; justify-content:center; }
+  .cal-nav button svg{width:16px; height:16px;}
+  .cal-nav .cn-title{ font-size:15px; font-weight:700; }
+  .cal-weekdays{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:6px; }
+  .cal-weekdays span{ text-align:center; font-size:10.5px; color:var(--text-dim2); font-weight:700; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .cal-cell{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:10px; font-size:12.5px; color:var(--text-dim); background:rgba(255,255,255,0.02); position:relative; }
+  .cal-cell.blank{ background:transparent; }
+  .cal-cell.today{ background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-weight:800; }
+  .cal-cell.selected{ box-shadow:inset 0 0 0 1.5px var(--accent); }
+  .cal-cell.has-reminder::after{ content:''; position:absolute; bottom:4px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  .cal-cell.today.has-reminder::after{ background:#1c1c1f; }
+  .cal-reminder-panel{ margin-top:14px; padding:14px; }
+  .cal-reminder-item{ display:flex; align-items:center; gap:8px; padding:9px 11px; background:rgba(0,0,0,0.2); border-radius:11px; margin-bottom:7px; font-size:12.5px; }
+  .cal-reminder-item .txt{ flex:1; word-break:break-word; }
+  .cal-reminder-item button{ flex:none; border:none; background:transparent; color:var(--text-dim2); font-size:13px; }
+  .eng-toggle-btn{
+    width:100%; display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding-top:12px;
+    border:none; border-top:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--accent); font-size:12.5px; font-weight:700;
+  }
+  .eng-toggle-btn .chev{ font-size:11px; transition:transform .2s; }
+  .eng-toggle-btn.open .chev{ transform:rotate(180deg); }
+
+  .notif-banner{ margin:0 16px 14px; padding:13px 16px; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-dim); }
+  .notif-banner button{
+    flex:none; border:none; border-radius:10px; padding:8px 14px;
+    background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; font-weight:700; font-size:12.5px; box-shadow:3px 3px 8px var(--shadow-d);
+  }
+
+  .tabbar{ position:fixed; bottom:12px; left:0; right:0; display:flex; justify-content:center; z-index:50; padding:0 10px; }
+  .tabbar-inner{
+    max-width:460px; width:100%; display:flex;
+    background:linear-gradient(160deg,var(--card-hi),var(--card)); border-radius:22px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05); padding:6px;
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .tab{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 2px 7px; border-radius:16px;
+    color:var(--text-dim2); transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
+  }
+  .tab svg{ width:18px; height:18px; transition:transform .2s; }
+  .tab .lbl{font-size:9.5px; font-weight:600;}
+  .tab.active{
+    color:#1c1c1f; background:linear-gradient(160deg,#f2f2f4,var(--accent)); transform:translateY(-6px);
+    box-shadow:0 10px 18px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.5);
+  }
+  .tab.active svg{transform:scale(1.1);}
+
+  ::-webkit-scrollbar{display:none;}
+
+  /* ===== Settings / Backup ===== */
+  .settings-panel{ display:none; margin:8px 14px 4px; padding:14px; }
+  .settings-panel.open{ display:block; }
+  .settings-row{ display:flex; gap:8px; margin-bottom:8px; }
+  .settings-row:last-child{ margin-bottom:0; }
+  .settings-row button{
+    flex:1; border:none; border-radius:12px; padding:11px; background:rgba(255,255,255,0.06); color:var(--text);
+    font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .settings-row button.primary{ background:linear-gradient(160deg,#f2f2f4,var(--accent)); color:#1c1c1f; }
+  .settings-note{ font-size:11px; color:var(--text-dim2); text-align:center; margin-top:8px; line-height:1.8; }
+
+  /* ===== Search ===== */
+  .search-row{ padding:0 2px 10px; position:relative; }
+  .search-row input{
+    width:100%; background:var(--bg-deep); border:none; border-radius:14px; padding:11px 38px 11px 14px;
+    color:var(--text); font-size:13.5px; outline:none;
+    box-shadow:inset 4px 4px 8px rgba(0,0,0,0.55), inset -3px -3px 6px rgba(255,255,255,0.02);
+  }
+  .search-row input::placeholder{color:var(--text-dim2);}
+  .search-row .si{ position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--text-dim2); width:15px; height:15px; pointer-events:none; }
+
+  /* ===== Swipe to delete ===== */
+  .swipe-wrap{ position:relative; overflow:hidden; border-radius:22px; margin-bottom:10px; }
+  .swipe-wrap .item, .swipe-wrap .note-card, .swipe-wrap .daily-card{ margin-bottom:0; transition:transform .18s ease; touch-action:pan-y; position:relative; z-index:1; }
+  .swipe-behind{
+    position:absolute; inset:0; border-radius:22px; background:linear-gradient(160deg,var(--rose),var(--rose-dark));
+    display:flex; align-items:center; justify-content:flex-start; padding:0 18px; color:#fff; font-size:13px; font-weight:700;
+  }
+  .swipe-wrap.chip-swipe{ margin-bottom:0; border-radius:12px; display:inline-block; }
+  .swipe-wrap.chip-swipe .swipe-behind{ border-radius:12px; }
+
+  /* ===== Undo toast ===== */
+  .undo-toast{
+    position:fixed; bottom:98px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:linear-gradient(160deg,#2a2a2e,#161618); color:#f1f1f3; border-radius:14px; padding:11px 10px 11px 16px;
+    display:flex; align-items:center; gap:12px; font-size:12.5px; box-shadow:0 10px 24px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.06); z-index:200; transition:opacity .2s, transform .2s; pointer-events:none; max-width:88%;
+  }
+  .undo-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+  .undo-toast button{ flex:none; border:none; border-radius:10px; padding:7px 12px; background:rgba(230,230,234,0.16); color:var(--accent); font-weight:700; font-size:12px; }
+
+  /* ===== Edit mode ===== */
+  .btn-edit{
+    width:32px; height:32px; flex:none; border:none; border-radius:10px;
+    background:rgba(255,255,255,0.06); color:var(--text-dim); font-size:13px; box-shadow:2px 2px 6px rgba(0,0,0,0.4);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btn-edit:active{transform:scale(.9);}
+  .edit-input{
+    flex:1; background:var(--bg-deep); border:none; border-radius:10px; padding:8px 10px; color:var(--text);
+    font-size:14px; outline:none; box-shadow:inset 3px 3px 7px rgba(0,0,0,0.55); min-width:0;
+  }
+
+  /* ===== Priority ===== */
+  .priority-select{ flex:0 0 92px !important; font-size:11.5px !important; padding:10px 10px 10px 26px !important; background-position:left 6px center;}
+  .priority-badge{ font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:8px; flex:none; }
+  .priority-badge.urgent{ background:rgba(193,80,77,0.18); color:#e08683; }
+  .priority-badge.important{ background:rgba(230,230,234,0.16); color:var(--accent); }
+
+  /* ===== Note colors ===== */
+  .color-row{ display:flex; gap:9px; align-items:center; padding:2px; }
+  .color-dot{ width:22px; height:22px; border-radius:50%; flex:none; box-shadow:inset 0 1px 1px rgba(255,255,255,0.3); position:relative; }
+  .color-dot.sel::after{ content:''; position:absolute; inset:-4px; border-radius:50%; box-shadow:0 0 0 2px var(--accent); }
+
+  /* ===== Shopping categories & totals ===== */
+  .price-input{ max-width:78px; text-align:center; flex:none !important; }
+  .shop-input-row{ flex-wrap:wrap; }
+  .shop-input-row #shopInput{ flex:1 1 100%; }
+  .shop-num-frame{
+    flex:1 1 100%; display:flex; align-items:center; gap:5px; padding:5px;
+    background:var(--bg-deep); border-radius:14px;
+    box-shadow:inset 3px 3px 7px rgba(0,0,0,0.5), inset -2px -2px 5px rgba(255,255,255,0.02);
+  }
+  .shop-num-frame .qty-input{ flex:1 1 0 !important; min-width:0; max-width:none; background:rgba(255,255,255,0.04); box-shadow:none; padding:7px 3px; font-size:12px; }
+  .shop-num-frame .btn-add{ width:30px; height:30px; font-size:15px; flex:0 0 auto; }
+  .item-price{ font-size:12px; color:var(--text-dim2); flex:none; }
+  .shop-total-card{ display:flex; align-items:center; justify-content:space-between; padding:13px 16px; margin-bottom:10px; }
+  .shop-total-card .lbl{ font-size:12.5px; color:var(--text-dim); }
+  .shop-total-card .amt{ font-family:'Rajdhani',sans-serif; font-size:16px; font-weight:700; color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="topbar-clock">
+      <div class="tc-date">
+        <div class="d1" id="dateShamsi">--</div>
+        <div class="d2" id="dateGregorian">--</div>
+      </div>
+      <div class="tc-weekday" id="weekdayText">--</div>
+      <div class="tc-time" id="timeText">--:--</div>
+    </div>
+    <div class="topbar-controls">
+      <button class="topbar-icon-btn" id="settingsToggleBtn" title="تنظیمات و پشتیبان‌گیری">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+      <div class="title-badge" id="titleBadge">
+        <svg class="ic" id="titleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        <span class="tb-text" id="titleText"></span>
+        <span class="tb-badge" id="titleCount"></span>
+      </div>
+      <button class="topbar-icon-btn" id="themeToggleBtn" title="حالت روشن/تیره">
+        <svg class="ic" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="settings-panel card3d" id="settingsPanel">
+    <div class="settings-row">
+      <button class="primary" id="exportBtn">
+        <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+        خروجی گرفتن (پشتیبان)
+      </button>
+      <button id="importBtn">
+        <svg class="ic" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M4 21h16"/></svg>
+        وارد کردن پشتیبان
+      </button>
+      <input type="file" id="importFile" accept="application/json" style="display:none;">
+    </div>
+    <div class="settings-note">اطلاعات فقط روی همین مرورگر ذخیره میشن. برای جلوگیری از پاک شدن اطلاعات، هر چند وقت یک‌بار خروجی بگیر و فایلش رو یه‌جای امن نگه دار.</div>
+  </div>
+
+  <div class="notif-banner card3d" id="notifBanner" style="display:none;">
+    <span>🔔 برای فعال شدن یادآوری‌ها، اجازه نوتیفیکیشن رو بده</span>
+    <button id="notifBtn">فعال کن</button>
+  </div>
+
+  <main>
+
+    <!-- ===== Daily Tasks ===== -->
+    <section class="section active" id="sec-daily">
+      <div class="input-row card3d">
+        <input type="text" id="dailyInput" list="dailySuggestList" placeholder="یه کار روزانه اضافه کن... (با زدن روی کادر پیشنهادها رو ببین)">
+        <button class="btn-add" id="dailyAddBtn">+</button>
+      </div>
+      <datalist id="dailySuggestList"></datalist>
+      <div class="daily-list-box">
+        <div id="dailyList"></div>
+      </div>
+    </section>
+
+    <!-- ===== Table ===== -->
+    <section class="section" id="sec-table">
+      <div class="table-cols">
+        <div class="table-col card3d">
+          <div class="col-head short">⚡ کوتاه‌مدت</div>
+          <div class="folder-toolbar">
+            <button class="folder-manage-btn" id="shortFolderManageBtn">🗂️ پوشه‌ها</button>
+            <div class="view-toggle" id="shortViewToggle">
+              <button data-mode="accordion" class="view-toggle-btn">☰ آکاردئونی</button>
+              <button data-mode="tabs" class="view-toggle-btn">▭ تبی</button>
+            </div>
+          </div>
+          <div class="folder-manage-panel" id="shortFolderPanel" style="display:none;">
+            <div class="folder-manage-list" id="shortFolderManageList"></div>
+            <div class="folder-add-row">
+              <input type="text" id="shortNewFolderInput" placeholder="نام پوشه جدید...">
+              <button id="shortNewFolderBtn">+</button>
+            </div>
+          </div>
+          <div class="input-row card3d">
+            <input type="text" id="shortInput" placeholder="کار...">
+            <select id="shortPriority" class="priority-select">
+              <option value="">عادی</option>
+              <option value="urgent">فوری</option>
+              <option value="important">مهم</option>
+            </select>
+            <select id="shortFolderSelect" class="folder-select">
+              <option value="">بدون پوشه</option>
+            </select>
+            <button class="cal-toggle-btn" id="shortCalToggle" title="یادآوری تاریخ‌دار">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 9h18"/></svg>
+            </button>
+            <button class="btn-add" id="shortAddBtn">+</button>
+          </div>
+          <div class="cal-reveal" id="shortCalReveal" style="display:none;"><input type="datetime-local" id="shortReminderInput"></div>
+          <div class="search-row" id="shortSearchRow" style="display:none;">
+            <input type="text" id="shortSearch" placeholder="جستجو...">
+            <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div id="shortList" class="table-list-box"></div>
+        </div>
+        <div class="table-col card3d">
+          <div class="col-head long">🎯 بلندمدت</div>
+          <div class="folder-toolbar">
+            <button class="folder-manage-btn" id="longFolderManageBtn">🗂️ پوشه‌ها</button>
+            <div class="view-toggle" id="longViewToggle">
+              <button data-mode="accordion" class="view-toggle-btn">☰ آکاردئونی</button>
+              <button data-mode="tabs" class="view-toggle-btn">▭ تبی</button>
+            </div>
+          </div>
+          <div class="folder-manage-panel" id="longFolderPanel" style="display:none;">
+            <div class="folder-manage-list" id="longFolderManageList"></div>
+            <div class="folder-add-row">
+              <input type="text" id="longNewFolderInput" placeholder="نام پوشه جدید...">
+              <button id="longNewFolderBtn">+</button>
+            </div>
+          </div>
+          <div class="input-row card3d">
+            <input type="text" id="longInput" placeholder="کار...">
+            <select id="longPriority" class="priority-select">
+              <option value="">عادی</option>
+              <option value="urgent">فوری</option>
+              <option value="important">مهم</option>
+            </select>
+            <select id="longFolderSelect" class="folder-select">
+              <option value="">بدون پوشه</option>
+            </select>
+            <button class="cal-toggle-btn" id="longCalToggle" title="یادآوری تاریخ‌دار">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 9h18"/></svg>
+            </button>
+            <button class="btn-add" id="longAddBtn">+</button>
+          </div>
+          <div class="cal-reveal" id="longCalReveal" style="display:none;"><input type="datetime-local" id="longReminderInput"></div>
+          <div class="search-row" id="longSearchRow" style="display:none;">
+            <input type="text" id="longSearch" placeholder="جستجو...">
+            <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div id="longList" class="table-list-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Shopping ===== -->
+    <section class="section" id="sec-shopping">
+      <div class="input-row card3d shop-input-row">
+        <input type="text" id="shopInput" placeholder="اسم کالا...">
+        <div class="shop-num-frame">
+          <input type="text" id="shopQty" class="qty-input" placeholder="تعداد" inputmode="decimal">
+          <input type="text" id="shopPrice" class="qty-input price-input" placeholder="قیمت" inputmode="decimal">
+          <button class="btn-add" id="shopAddBtn">+</button>
+        </div>
+      </div>
+      <div class="search-row" id="shopSearchRow" style="display:none;">
+        <input type="text" id="shopSearch" placeholder="جستجو در لیست خرید...">
+        <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <div class="shop-total-card card3d" id="shopTotalCard" style="display:none;">
+        <span class="lbl">جمع کل</span>
+        <span class="amt" id="shopTotalAmt">۰</span>
+      </div>
+      <div id="shopList"></div>
+    </section>
+
+    <!-- ===== Analytics ===== -->
+    <section class="section" id="sec-analytics">
+      <div class="an-date-card card3d">
+        <div class="wd" id="anWeekday">--</div>
+        <div class="d" id="anShamsi">--</div>
+        <div class="g" id="anGregorian">--</div>
+      </div>
+      <div class="card3d">
+        <div class="ring-wrap"><div class="ring" id="anRing"><div class="ring-inner"><div class="pct" id="anPct">۰٪</div><div class="lbl">امروز</div></div></div></div>
+        <div class="streak-row">
+          <div class="streak-item"><div class="num" id="anStreak">۰</div><div class="lbl">روز پیاپی کامل</div></div>
+          <div class="streak-item"><div class="num" id="anDoneCount">۰/۰</div><div class="lbl">کار امروز</div></div>
+        </div>
+      </div>
+      <div class="section-gap" style="height:12px;"></div>
+      <div class="period-toggle card3d">
+        <button class="period-btn active" data-period="week">هفته</button>
+        <button class="period-btn" data-period="month">ماه</button>
+        <button class="period-btn" data-period="year">سال</button>
+      </div>
+      <div class="section-gap" style="height:10px;"></div>
+      <div class="card3d" style="padding:14px 10px 6px;">
+        <div class="eng-title" style="text-align:center; margin-top:0;" id="chartTitle">۷ روز اخیر</div>
+        <div class="an-period-summary" id="anPeriodSummary"></div>
+        <div class="week-chart" id="weekChart"></div>
+      </div>
+      <div class="section-gap" style="height:14px;"></div>
+      <div id="anTaskList"></div>
+    </section>
+
+    <!-- ===== Notes ===== -->
+    <section class="section" id="sec-notes">
+      <div class="note-form card3d">
+        <input type="text" id="noteTitle" class="title-input" placeholder="عنوان یادداشت...">
+        <textarea id="noteText" placeholder="متن یادداشت رو اینجا بنویس..."></textarea>
+        <div class="note-btn-row">
+          <button class="note-action-btn" id="reminderToggleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M5 3 3 5M19 3l2 2"/></svg>
+            یادآوری
+          </button>
+          <button class="note-action-btn" id="calendarToggleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            تقویم
+          </button>
+          <button class="note-action-btn" id="colorToggleBtn">
+            <span class="note-color-indicator" id="noteColorIndicator"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M8 15c1 1 2 1.4 4 1.4s3-.4 4-1.4"/></svg>
+            رنگ
+          </button>
+        </div>
+        <div class="note-reveal" id="noteReminderReveal" style="display:none;">
+          <input type="datetime-local" id="noteReminder">
+        </div>
+        <div class="note-reveal" id="noteColorReveal" style="display:none;">
+          <div class="color-row" id="noteColorRow">
+            <div class="color-dot sel" data-color="" style="background:linear-gradient(160deg,var(--card-hi),var(--card));"></div>
+            <div class="color-dot" data-color="rose" style="background:#c1504d;"></div>
+            <div class="color-dot" data-color="amber" style="background:#c8973f;"></div>
+            <div class="color-dot" data-color="green" style="background:#5fa877;"></div>
+            <div class="color-dot" data-color="blue" style="background:#5f8fc7;"></div>
+            <div class="color-dot" data-color="purple" style="background:#9670c7;"></div>
+          </div>
+        </div>
+        <button class="save-note" id="noteSaveBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          ذخیره یادداشت
+        </button>
+      </div>
+      <div class="search-row" id="noteSearchRow" style="display:none;">
+        <input type="text" id="noteSearch" placeholder="جستجو در یادداشت‌ها...">
+        <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <div id="notesList"></div>
+    </section>
+
+    <!-- ===== Calendar ===== -->
+    <section class="section" id="sec-calendar">
+      <div class="cal-card card3d">
+        <div class="cal-nav">
+          <button id="calPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="cn-title" id="calTitle">--</div>
+          <button id="calNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="cal-weekdays">
+          <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="cal-reminder-panel card3d">
+        <div class="field-label" id="calSelectedLabel">یه روز رو از تقویم انتخاب کن تا یادآوری اضافه کنی</div>
+        <div id="calReminderList"></div>
+        <div class="chip-add-row" style="margin-top:6px;">
+          <input type="text" id="calReminderInput" placeholder="یادداشت یادآوری برای این روز...">
+          <button id="calReminderAddBtn">+</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="tabbar">
+    <div class="tabbar-inner">
+      <div class="tab active" data-sec="daily">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6.5 4.5 7.5 6.5 5.5"/><path d="M3.5 12.5 4.5 13.5 6.5 11.5"/><path d="M3.5 18.5 4.5 19.5 6.5 17.5"/></svg>
+        <span class="lbl">روزانه</span>
+      </div>
+      <div class="tab" data-sec="table">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="9.5" rx="2"/></svg>
+        <span class="lbl">جدول</span>
+      </div>
+      <div class="tab" data-sec="shopping">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.5L21 8H6"/></svg>
+        <span class="lbl">خرید</span>
+      </div>
+      <div class="tab" data-sec="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5Z"/><path d="M9.5 9.5h7M9.5 13.5h7M9.5 17.5h4"/></svg>
+        <span class="lbl">یادداشت</span>
+      </div>
+      <div class="tab" data-sec="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16.5" y="9" width="4" height="11" rx="1"/></svg>
+        <span class="lbl">آنالیز</span>
+      </div>
+      <div class="tab" data-sec="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 9h18"/></svg>
+        <span class="lbl">تقویم</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="undo-toast" id="undoToast">
+    <span id="undoToastMsg"></span>
+    <button id="undoToastBtn">بازگردانی</button>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'app-data';
+let state = {
+  dailyTasks: [],
+  lastResetDate: '',
+  dailyHistory: {},
+  shopping: [],
+  longTerm: { tasks: [], folders: [] },
+  shortTerm: { tasks: [], folders: [] },
+  notes: [],
+  calendarReminders: {},
+  termViewMode: { shortTerm: 'accordion', longTerm: 'accordion' },
+  theme: 'dark'
+};
+
+const SUGGESTED_DAILY = [
+  {name:'ورزش', icon:'<circle cx="12" cy="5" r="2"/><path d="M12 7v6M9 10l3 3 3-3M8 21l4-6 4 6"/>'},
+  {name:'کتاب', icon:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H12v16h6.5a1.5 1.5 0 0 0 1.5-1.5Z"/>'},
+  {name:'آموزش', icon:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 3 2 6 2s6-1 6-2v-5"/>'},
+  {name:'زبان انگلیسی', icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15.5 0 18M12 3c-2.5 2.5-2.5 15.5 0 18"/>'},
+  {name:'فیلم یا سریال', icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18M8 5v4.5M15.5 5v4.5"/>'},
+  {name:'ارتباط با خدا', icon:'<path d="M12 3v18M7 8h10M5 13h14"/>'},
+  {name:'نظافت', icon:'<path d="M15 3 5 13l-2 6 6-2L19 7Z"/><path d="M13 5l4 4"/>'}
+];
+
+const ICONS = {
+  daily: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6.5 4.5 7.5 6.5 5.5"/><path d="M3.5 12.5 4.5 13.5 6.5 11.5"/><path d="M3.5 18.5 4.5 19.5 6.5 17.5"/>',
+  table: '<rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="9.5" rx="2"/>',
+  shopping: '<circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.5L21 8H6"/>',
+  analytics: '<rect x="3.5" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16.5" y="9" width="4" height="11" rx="1"/>',
+  notes: '<path d="M5 4h11l3 3v13H5Z"/><path d="M9.5 9.5h7M9.5 13.5h7M9.5 17.5h4"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 9h18"/>'
+};
+const SEC_META = {
+  daily:{icon:'daily', label:'کارهای روزانه'},
+  table:{icon:'table', label:'جدول کارها'},
+  shopping:{icon:'shopping', label:'لیست خرید'},
+  analytics:{icon:'analytics', label:'آنالیز عملکرد'},
+  notes:{icon:'notes', label:'یادداشت‌ها'},
+  calendar:{icon:'calendar', label:'تقویم'}
+};
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function nowHM(){ const d = new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function faDigitsToEn(s){ return String(s).replace(/[۰-۹]/g, d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); }
+
+/* ===== Undo toast (used instead of blocking confirm popups) ===== */
+let undoTimer = null;
+function showUndoToast(message, restoreFn){
+  const toast = document.getElementById('undoToast');
+  const oldBtn = document.getElementById('undoToastBtn');
+  document.getElementById('undoToastMsg').textContent = message;
+  const newBtn = oldBtn.cloneNode(true);
+  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+  toast.classList.add('show');
+  clearTimeout(undoTimer);
+  newBtn.addEventListener('click', ()=>{
+    clearTimeout(undoTimer);
+    toast.classList.remove('show');
+    if(restoreFn) restoreFn();
+  });
+  undoTimer = setTimeout(()=>{ toast.classList.remove('show'); }, 5000);
+}
+function deleteWithUndo(arr, id, message, rerenderFn){
+  const idx = arr.findIndex(x=>x.id===id);
+  if(idx===-1) return;
+  const removed = arr.splice(idx,1)[0];
+  saveState(); rerenderFn();
+  showUndoToast(message, ()=>{ arr.splice(idx,0,removed); saveState(); rerenderFn(); });
+}
+
+/* ===== Swipe to delete (wraps a row element; swipe reveals delete + fires onDelete) ===== */
+function wrapSwipe(rowEl, onDelete, isChip){
+  const wrap = document.createElement('div');
+  wrap.className = 'swipe-wrap' + (isChip ? ' chip-swipe' : '');
+  const behind = document.createElement('div');
+  behind.className = 'swipe-behind';
+  behind.textContent = '🗑️ حذف';
+  wrap.appendChild(behind);
+  wrap.appendChild(rowEl);
+  let startX=0, curX=0, dragging=false, moved=false;
+  rowEl.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; dragging=true; moved=false; }, {passive:true});
+  rowEl.addEventListener('touchmove', e=>{
+    if(!dragging) return;
+    curX = e.touches[0].clientX - startX;
+    if(Math.abs(curX)>6) moved = true;
+    rowEl.style.transform = `translateX(${curX}px)`;
+  }, {passive:true});
+  rowEl.addEventListener('touchend', ()=>{
+    dragging=false;
+    if(Math.abs(curX) > 70){
+      rowEl.style.transform = `translateX(${curX>0?'120%':'-120%'})`;
+      setTimeout(onDelete, 140);
+    } else {
+      rowEl.style.transform = 'translateX(0)';
+    }
+    curX=0;
+  });
+  return wrap;
+}
+
+/* ===== Inline edit (replaces a name element with a text input) ===== */
+function makeEditBtn(startEditFn){
+  const btn = document.createElement('button');
+  btn.className = 'btn-edit'; btn.innerHTML = '✎';
+  btn.addEventListener('click', (e)=>{ e.stopPropagation(); startEditFn(); });
+  return btn;
+}
+function startInlineEdit(nameEl, currentValue, onCommit, onCancel){
+  const input = document.createElement('input');
+  input.className = 'edit-input';
+  input.value = currentValue;
+  nameEl.replaceWith(input);
+  input.focus(); input.select();
+  let done = false;
+  function commit(){
+    if(done) return; done = true;
+    const v = input.value.trim();
+    if(v && v!==currentValue) onCommit(v); else if(onCancel) onCancel();
+  }
+  function cancel(){ if(done) return; done = true; if(onCancel) onCancel(); }
+  input.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); commit(); }
+    else if(e.key==='Escape'){ e.preventDefault(); cancel(); }
+  });
+  input.addEventListener('blur', ()=>{ commit(); });
+}
+
+/* ===== Simple substring search (Persian/English, case-insensitive) ===== */
+function matchesSearch(text, query){
+  if(!query) return true;
+  return String(text||'').toLowerCase().includes(query.toLowerCase());
+}
+function wireSearchToggle(rowId, inputId, minCount, currentCount, onInput){
+  const row = document.getElementById(rowId);
+  if(!row) return '';
+  row.style.display = currentCount > minCount ? 'block' : 'none';
+  const input = document.getElementById(inputId);
+  if(input && !input._wired){
+    input._wired = true;
+    input.addEventListener('input', onInput);
+  }
+  return input ? input.value.trim() : '';
+}
+
+/* ===== Theme (dark / light) ===== */
+function applyTheme(){
+  document.body.classList.toggle('theme-light', state.theme==='light');
+  const icon = document.getElementById('themeIcon');
+  if(icon){
+    icon.innerHTML = state.theme==='light'
+      ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>'
+      : '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>';
+  }
+  const btn = document.getElementById('themeToggleBtn');
+  if(btn) btn.classList.toggle('active', state.theme==='light');
+}
+document.getElementById('themeToggleBtn').addEventListener('click', ()=>{
+  state.theme = state.theme==='light' ? 'dark' : 'light';
+  saveState(); applyTheme();
+});
+
+/* ===== Export / Import (backup) ===== */
+document.getElementById('settingsToggleBtn').addEventListener('click', ()=>{
+  document.getElementById('settingsPanel').classList.toggle('open');
+});
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  try{
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    a.href = url; a.download = `دفترچه-پشتیبان-${stamp}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  }catch(e){ alert('خروجی گرفتن با مشکل مواجه شد.'); }
+});
+document.getElementById('importBtn').addEventListener('click', ()=>{
+  document.getElementById('importFile').click();
+});
+document.getElementById('importFile').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const parsed = JSON.parse(reader.result);
+      if(!confirm('وارد کردن این فایل، اطلاعات فعلی رو جایگزین می‌کنه. ادامه بدم؟')) return;
+      state = Object.assign({
+        dailyTasks: [], lastResetDate:'', dailyHistory:{}, shopping:[], longTerm:{tasks:[],folders:[]},
+        shortTerm:{tasks:[],folders:[]}, notes:[], calendarReminders:{}, termViewMode:{shortTerm:'accordion',longTerm:'accordion'}, theme:'dark'
+      }, parsed);
+      state.dailyTasks = (state.dailyTasks||[]).map(migrateDailyTask);
+      state.longTerm = migrateTermColumn(state.longTerm);
+      state.shortTerm = migrateTermColumn(state.shortTerm);
+      state.shopping = (state.shopping||[]).map(migrateShopItem);
+      state.notes = (state.notes||[]).map(migrateNote);
+      state.calendarReminders = state.calendarReminders || {};
+      state.termViewMode = Object.assign({shortTerm:'accordion',longTerm:'accordion'}, state.termViewMode||{});
+      state.theme = state.theme === 'light' ? 'light' : 'dark';
+      applyTheme();
+      saveState(); renderAll();
+      document.getElementById('settingsPanel').classList.remove('open');
+      alert('وارد کردن با موفقیت انجام شد ✅');
+    }catch(err){ alert('این فایل معتبر نیست یا خراب شده.'); }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+});
+
+function migrateChip(s){ return { id:s.id||uid(), name:s.name, status: s.status || (s.done?'done':null), alarm: s.alarm||null, alarmFired: !!s.alarmFired }; }
+function migrateDailyTask(t){
+  return {
+    id: t.id || uid(), name: t.name, status: t.status || (t.done?'done':null), alarm: t.alarm || null, alarmFired: !!t.alarmFired,
+    isEnglish: !!t.isEnglish, englishContent: t.englishContent || null,
+    subtasks: (t.subtasks || []).map(migrateChip)
+  };
+}
+function migrateTermColumn(col){
+  // supports: plain array (very old), {tasks} linear (previous version), {tasks,folders} with folders holding nested tasks (old), and current {tasks,folders} with task.folderId
+  function norm(t, folderId){ return {id:t.id||uid(), name:t.name, done:!!t.done, reminder:t.reminder||null, notified:!!t.notified, priority:t.priority||'', folderId: folderId!==undefined ? folderId : (t.folderId || null)}; }
+  if(Array.isArray(col)) return { tasks: col.map(t=>norm(t)), folders: [] };
+  if(!col) return { tasks: [], folders: [] };
+  let tasks = (col.tasks || []).slice();
+  let folders = Array.isArray(col.folders) ? col.folders.slice() : [];
+  if(folders.length && folders.some(f=>f && Array.isArray(f.tasks))){
+    // old nested format: folder objects each carrying their own tasks array
+    const flat = [];
+    const newFolders = [];
+    folders.forEach(f=>{
+      const fid = f.id || uid();
+      newFolders.push({id:fid, name:f.name||'پوشه'});
+      (f.tasks||[]).forEach(t=> flat.push(norm(t, fid)));
+    });
+    tasks.forEach(t=> flat.push(norm(t)));
+    return { tasks: flat, folders: newFolders };
+  }
+  return { tasks: tasks.map(t=>norm(t)), folders: folders.map(f=>({id:f.id||uid(), name:f.name||'پوشه'})) };
+}
+function migrateShopItem(i){
+  return { id:i.id||uid(), name:i.name, qty:i.qty||'', bought:!!i.bought, price: i.price||'' };
+}
+function migrateNote(n){
+  return { id:n.id||uid(), title:n.title||'', text:n.text||'', createdAt:n.createdAt||Date.now(), reminder:n.reminder||null, notified:!!n.notified, color:n.color||'' };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ const parsed = JSON.parse(raw); state = Object.assign(state, parsed); }
+  }catch(e){ console.error('load failed', e); }
+
+  let oldDoneIds = [];
+  if(state.dailyDone && Array.isArray(state.dailyDone.doneIds)) oldDoneIds = state.dailyDone.doneIds;
+  state.dailyTasks = (state.dailyTasks||[]).map(migrateDailyTask);
+  if(oldDoneIds.length){ state.dailyTasks.forEach(t=>{ if(t.subtasks.length===0 && oldDoneIds.includes(t.id)) t.status = 'done'; }); }
+  if(!state.lastResetDate) state.lastResetDate = (state.dailyDone && state.dailyDone.date) || '';
+  delete state.dailyDone;
+  state.dailyHistory = state.dailyHistory || {};
+
+  state.longTerm = migrateTermColumn(state.longTerm);
+  state.shortTerm = migrateTermColumn(state.shortTerm);
+  state.termViewMode = Object.assign({shortTerm:'accordion', longTerm:'accordion'}, state.termViewMode||{});
+  state.theme = state.theme === 'light' ? 'light' : 'dark';
+  applyTheme();
+  state.shopping = (state.shopping||[]).map(migrateShopItem);
+  state.notes = (state.notes||[]).map(migrateNote);
+  state.calendarReminders = state.calendarReminders || {};
+  checkDailyReset();
+  renderAll();
+}
+
+let saveTimer = null;
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ console.error('save failed', e); }
+  }, 150);
+}
+
+function checkDailyReset(){
+  if(state.lastResetDate !== todayStr()){
+    state.lastResetDate = todayStr();
+    state.dailyTasks.forEach(t=>{ t.status=null; t.alarmFired=false; t.subtasks.forEach(s=>{ s.status=null; s.alarmFired=false; }); });
+    saveState();
+  }
+}
+setInterval(()=>{ checkDailyReset(); renderDaily(); }, 30000);
+
+/* ===== Clock & Date ===== */
+function renderClock(){
+  const d = new Date();
+  document.getElementById('timeText').textContent = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('weekdayText').textContent = d.toLocaleDateString('fa-IR', {weekday:'long'});
+}
+function renderDate(){
+  const now = new Date();
+  try{ document.getElementById('dateShamsi').textContent = now.toLocaleDateString('fa-IR', { day:'numeric', month:'long', year:'numeric' }); }
+  catch(e){ document.getElementById('dateShamsi').textContent = now.toLocaleDateString(); }
+  document.getElementById('dateGregorian').textContent = now.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+renderClock(); setInterval(renderClock, 1000);
+
+let activeSec = 'daily';
+function renderTitleBadge(){
+  const meta = SEC_META[activeSec];
+  document.getElementById('titleIcon').innerHTML = ICONS[meta.icon];
+  document.getElementById('titleText').textContent = meta.label;
+  const countEl = document.getElementById('titleCount');
+  if(activeSec==='daily') countEl.textContent = toFa(countTopLevelProgress())+'/'+toFa(state.dailyTasks.length);
+  else if(activeSec==='shopping') countEl.textContent = toFa(state.shopping.filter(i=>i.bought).length)+'/'+toFa(state.shopping.length);
+  else countEl.textContent = '';
+}
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('sec-'+tab.dataset.sec).classList.add('active');
+    activeSec = tab.dataset.sec;
+    renderTitleBadge();
+    if(activeSec==='analytics') renderAnalytics();
+    if(activeSec==='calendar') renderCalendar();
+  });
+});
+
+/* ===== Alarm controls (shared) ===== */
+function buildAlarmControl(node, onChange, isDateTime){
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex'; wrap.style.flex = 'none';
+  function fmtPill(){
+    if(!isDateTime) return `⏰ ${node.alarm}`;
+    const d = new Date(node.reminder);
+    return `📅 ${d.toLocaleDateString('fa-IR',{month:'short',day:'numeric'})} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  function draw(){
+    wrap.innerHTML = '';
+    const val = isDateTime ? node.reminder : node.alarm;
+    if(val){
+      const pill = document.createElement('div');
+      pill.className = 'alarm-pill';
+      pill.innerHTML = `${fmtPill()} <span class="ac">✕</span>`;
+      pill.querySelector('.ac').addEventListener('click', (e)=>{ e.stopPropagation(); if(isDateTime){node.reminder=null; node.notified=false;} else {node.alarm=null;} onChange(); draw(); });
+      pill.addEventListener('click', (e)=>{ e.stopPropagation(); openEdit(); });
+      wrap.appendChild(pill);
+    } else {
+      const btn = document.createElement('button');
+      btn.className = 'alarm-btn';
+      btn.innerHTML = isDateTime ? '📅' : '⏰';
+      btn.addEventListener('click', (e)=>{ e.stopPropagation(); openEdit(); });
+      wrap.appendChild(btn);
+    }
+  }
+  function openEdit(){
+    wrap.innerHTML = '';
+    const edit = document.createElement('div');
+    edit.className = 'alarm-edit';
+    if(isDateTime) edit.innerHTML = `<input type="datetime-local" value="${node.reminder ? node.reminder.slice(0,16) : ''}"><button>ثبت</button>`;
+    else edit.innerHTML = `<input type="time" value="${node.alarm||''}"><button>ثبت</button>`;
+    edit.querySelector('button').addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const val = edit.querySelector('input').value;
+      if(val){
+        if(isDateTime){ node.reminder = new Date(val).toISOString(); node.notified = false; }
+        else { node.alarm = val; node.alarmFired = false; }
+        onChange();
+      }
+      draw();
+    });
+    edit.addEventListener('click', e=>e.stopPropagation());
+    wrap.appendChild(edit);
+  }
+  draw();
+  return wrap;
+}
+
+/* ===== Daily suggestions (shown as native suggestions when tapping the input) ===== */
+function renderSuggestions(){
+  const dl = document.getElementById('dailySuggestList');
+  const existingNames = state.dailyTasks.map(t=>t.name);
+  dl.innerHTML = SUGGESTED_DAILY.filter(s=>!existingNames.includes(s.name))
+    .map(s=>`<option value="${escapeHtml(s.name)}"></option>`).join('');
+}
+function addDailyTask(name){
+  const task = {id:uid(), name, status:null, alarm:null, alarmFired:false, isEnglish: name.trim()==='زبان انگلیسی', englishContent:null, subtasks:[]};
+  state.dailyTasks.push(task);
+  saveState(); renderDaily();
+}
+
+/* ===== English learning content (fully offline, no API/internet needed) ===== */
+const ENGLISH_WORDS = [
+  {en:'hello', fa:'سلام', ph:'هلو'}, {en:'thank you', fa:'متشکرم', ph:'ثنک یو'}, {en:'please', fa:'لطفاً', ph:'پلیز'}, {en:'sorry', fa:'متاسفم', ph:'ساری'},
+  {en:'friend', fa:'دوست', ph:'فرند'}, {en:'family', fa:'خانواده', ph:'فمیلی'}, {en:'work', fa:'کار', ph:'ورک'}, {en:'time', fa:'زمان', ph:'تایم'},
+  {en:'money', fa:'پول', ph:'مانی'}, {en:'happy', fa:'خوشحال', ph:'هپی'}, {en:'sad', fa:'غمگین', ph:'سد'}, {en:'beautiful', fa:'زیبا', ph:'بیوتیفول'},
+  {en:'important', fa:'مهم', ph:'ایمپورتنت'}, {en:'difficult', fa:'سخت', ph:'دیفیکالت'}, {en:'easy', fa:'آسان', ph:'ایزی'}, {en:'today', fa:'امروز', ph:'تودی'},
+  {en:'tomorrow', fa:'فردا', ph:'تومارو'}, {en:'yesterday', fa:'دیروز', ph:'یستردی'}, {en:'morning', fa:'صبح', ph:'مورنینگ'}, {en:'night', fa:'شب', ph:'نایت'},
+  {en:'food', fa:'غذا', ph:'فود'}, {en:'water', fa:'آب', ph:'واتر'}, {en:'house', fa:'خانه', ph:'هاوس'}, {en:'book', fa:'کتاب', ph:'بوک'},
+  {en:'school', fa:'مدرسه', ph:'اسکول'}, {en:'travel', fa:'سفر', ph:'تراول'}, {en:'weather', fa:'آب و هوا', ph:'وذر'}, {en:'health', fa:'سلامتی', ph:'هلث'},
+  {en:'love', fa:'عشق', ph:'لاو'}, {en:'dream', fa:'رویا', ph:'دریم'}, {en:'success', fa:'موفقیت', ph:'ساکسس'}, {en:'problem', fa:'مشکل', ph:'پرابلم'},
+  {en:'answer', fa:'جواب', ph:'انسر'}, {en:'question', fa:'سوال', ph:'کوئسچن'}, {en:'idea', fa:'ایده', ph:'آیدیا'}, {en:'change', fa:'تغییر', ph:'چنج'},
+  {en:'improve', fa:'بهبود دادن', ph:'ایمپروو'}, {en:'learn', fa:'یاد گرفتن', ph:'لرن'}, {en:'teach', fa:'یاد دادن', ph:'تیچ'}, {en:'remember', fa:'به یاد آوردن', ph:'ریممبر'},
+  {en:'forget', fa:'فراموش کردن', ph:'فورگت'}, {en:'believe', fa:'باور داشتن', ph:'بیلیو'}, {en:'decide', fa:'تصمیم گرفتن', ph:'دیساید'}, {en:'achieve', fa:'به دست آوردن', ph:'اچیو'},
+  {en:'patience', fa:'صبر', ph:'پیشنس'}, {en:'effort', fa:'تلاش', ph:'افرت'}, {en:'courage', fa:'شجاعت', ph:'کاریج'}, {en:'honest', fa:'صادق', ph:'آنست'},
+  {en:'kind', fa:'مهربان', ph:'کایند'}, {en:'grateful', fa:'سپاسگزار', ph:'گریتفول'}
+];
+const ENGLISH_SENTENCES = [
+  {en:'How are you today?', fa:'امروز حالت چطوره؟', ph:'هاو آر یو تودی؟'},
+  {en:'I would like a cup of coffee.', fa:'من یک فنجان قهوه می‌خوام.', ph:'آی وود لایک ا کاپ آو کافی.'},
+  {en:'What time is it now?', fa:'الان ساعت چنده؟', ph:'وات تایم ایز ایت ناو؟'},
+  {en:'Can you help me, please?', fa:'میشه کمکم کنی، لطفاً؟', ph:'کن یو هلپ می، پلیز؟'},
+  {en:'I am learning English every day.', fa:'من هر روز دارم انگلیسی یاد می‌گیرم.', ph:'آی ام لرنینگ اینگلیش اوری دی.'},
+  {en:'Where is the nearest train station?', fa:'نزدیک‌ترین ایستگاه قطار کجاست؟', ph:'ور ایز ذ نیرست ترین استیشن؟'},
+  {en:'Nice to meet you.', fa:'از آشناییت خوشحالم.', ph:'نایس تو میت یو.'},
+  {en:'I need more time to think about it.', fa:'به زمان بیشتری برای فکر کردن به این نیاز دارم.', ph:'آی نید مور تایم تو تینک اباوت ایت.'},
+  {en:'She is very kind to everyone.', fa:'او با همه خیلی مهربانه.', ph:'شی ایز وری کایند تو اوری‌وان.'},
+  {en:'We should never give up on our dreams.', fa:'ما هرگز نباید رویاهامون رو رها کنیم.', ph:'وی شود نور گیو آپ آن آور دریمز.'},
+  {en:'This book changed the way I think.', fa:'این کتاب طرز فکر منو تغییر داد.', ph:'ذیس بوک چنجد ذ وی آی تینک.'},
+  {en:'Practice makes perfect.', fa:'تمرین باعث کمال میشه.', ph:'پرکتیس میکس پرفکت.'},
+  {en:'I am proud of your progress.', fa:'به پیشرفتت افتخار می‌کنم.', ph:'آی ام پراود آو یور پراگرس.'},
+  {en:'Let us go for a walk this evening.', fa:'بیا امشب بریم قدم بزنیم.', ph:'لتس گو فور ا واک ذیس ایوینینگ.'},
+  {en:'Could you repeat that, please?', fa:'میشه اون رو دوباره تکرار کنی، لطفاً؟', ph:'کود یو ریپیت ذت، پلیز؟'},
+  {en:'I feel grateful for my family.', fa:'من بابت خانواده‌ام سپاسگزارم.', ph:'آی فیل گریتفول فور مای فمیلی.'},
+  {en:'It is never too late to start.', fa:'هیچ وقت برای شروع دیر نیست.', ph:'ایت ایز نور تو لیت تو استارت.'},
+  {en:'Every day is a new opportunity.', fa:'هر روز یک فرصت تازه‌ست.', ph:'اوری دی ایز ا نیو اپورتیونیتی.'},
+  {en:'I am trying my best.', fa:'دارم بهترین تلاشمو می‌کنم.', ph:'آی ام ترایینگ مای بست.'},
+  {en:'Success needs patience and effort.', fa:'موفقیت به صبر و تلاش نیاز داره.', ph:'ساکسس نیدز پیشنس اند افرت.'},
+  {en:'What is your favorite hobby?', fa:'سرگرمی مورد علاقه‌ات چیه؟', ph:'وات ایز یور فیوریت هابی؟'},
+  {en:'The weather is nice today.', fa:'امروز هوا خوبه.', ph:'ذ وذر ایز نایس تودی.'},
+  {en:'I will call you tomorrow morning.', fa:'فردا صبح بهت زنگ می‌زنم.', ph:'آی ویل کال یو تومارو مورنینگ.'},
+  {en:'Believe in yourself and keep going.', fa:'به خودت باور داشته باش و ادامه بده.', ph:'بیلیو این یورسلف اند کیپ گوینگ.'},
+  {en:'Small steps lead to big changes.', fa:'قدم‌های کوچیک به تغییرات بزرگ ختم میشن.', ph:'اسمال استپس لید تو بیگ چنجز.'}
+];
+function seededShuffleIndexes(len, seed){
+  const arr = Array.from({length:len}, (_,i)=>i);
+  let s = seed % 233280;
+  if(s<=0) s += 233280;
+  function rnd(){ s = (s*9301+49297)%233280; return s/233280; }
+  for(let i=arr.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function dayNumber(){
+  const now = new Date();
+  const start = new Date(now.getFullYear(),0,0);
+  return Math.floor((now - start)/86400000);
+}
+function generateEnglishContent(variant){
+  const seed = dayNumber()*31 + (variant||0)*17 + 7;
+  const wIdx = seededShuffleIndexes(ENGLISH_WORDS.length, seed).slice(0,10);
+  const sIdx = seededShuffleIndexes(ENGLISH_SENTENCES.length, seed+101).slice(0,5);
+  return { words: wIdx.map(i=>ENGLISH_WORDS[i]), sentences: sIdx.map(i=>ENGLISH_SENTENCES[i]) };
+}
+function buildEnglishPanel(task){
+  const panel = document.createElement('div');
+  panel.className = 'eng-panel';
+  let cached = task.englishContent;
+  if(!cached || cached.date !== todayStr()){
+    cached = { date: todayStr(), variant:0, data: generateEnglishContent(0) };
+    task.englishContent = cached;
+    saveState();
+  }
+  const wordsHtml = cached.data.words.map(w=>`<div class="eng-word"><div class="en">${escapeHtml(w.en)}</div><div class="ph">🔊 ${escapeHtml(w.ph||'')}</div><div class="fa">${escapeHtml(w.fa)}</div></div>`).join('');
+  const sentHtml = cached.data.sentences.map(s=>`<div class="eng-sentence"><div class="en">${escapeHtml(s.en)}</div><div class="ph">🔊 ${escapeHtml(s.ph||'')}</div><div class="fa">${escapeHtml(s.fa)}</div></div>`).join('');
+  panel.innerHTML = `
+    <div class="eng-title">۱۰ کلمه امروز</div>
+    <div class="eng-word-grid">${wordsHtml}</div>
+    <div class="eng-title">۵ جمله کاربردی امروز</div>
+    ${sentHtml}
+    <button class="eng-refresh">🔄 دریافت کلمات و جملات جدید</button>
+    <a class="eng-link" href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener">🌐 آموزش بیشتر به صورت آنلاین (BBC Learning English)</a>`;
+  panel.querySelector('.eng-refresh').addEventListener('click', ()=>{
+    const variant = (task.englishContent.variant||0) + 1;
+    task.englishContent = { date: todayStr(), variant, data: generateEnglishContent(variant) };
+    saveState(); renderDaily();
+  });
+  return panel;
+}
+
+/* ===== Daily Tasks ===== */
+const openEnglishPanels = new Set();
+function nodeIsDone(node){ return node.subtasks && node.subtasks.length>0 ? node.subtasks.every(s=>s.status==='done') : node.status==='done'; }
+function nodeIsFailed(node){ return node.subtasks && node.subtasks.length>0 ? node.subtasks.every(s=>s.status==='failed') : node.status==='failed'; }
+function countTopLevelProgress(){ let d=0; state.dailyTasks.forEach(t=>{ if(nodeIsDone(t)) d++; }); return d; }
+function countTopLevelFailed(){ let f=0; state.dailyTasks.forEach(t=>{ if(nodeIsFailed(t)) f++; }); return f; }
+function updateHistoryToday(){
+  state.dailyHistory[todayStr()] = { done: countTopLevelProgress(), failed: countTopLevelFailed(), total: state.dailyTasks.length };
+}
+
+function buildStatusBtns(node, isParent, onChange){
+  const wrap = document.createElement('div');
+  wrap.className = 'status-btns';
+  const doneBtn = document.createElement('button');
+  doneBtn.className = 'status-btn done-btn';
+  doneBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+  const failBtn = document.createElement('button');
+  failBtn.className = 'status-btn failed-btn';
+  failBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function curStatus(){
+    if(isParent){
+      if(node.subtasks.length>0 && node.subtasks.every(s=>s.status==='done')) return 'done';
+      if(node.subtasks.length>0 && node.subtasks.every(s=>s.status==='failed')) return 'failed';
+      return null;
+    }
+    return node.status;
+  }
+  function refresh(){
+    const st = curStatus();
+    doneBtn.classList.toggle('active', st==='done');
+    failBtn.classList.toggle('active', st==='failed');
+  }
+  function setStatus(val){
+    if(isParent) node.subtasks.forEach(s=>s.status=val); else node.status = val;
+  }
+  doneBtn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    setStatus(curStatus()==='done' ? null : 'done');
+    refresh(); onChange();
+  });
+  failBtn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    setStatus(curStatus()==='failed' ? null : 'failed');
+    refresh(); onChange();
+  });
+  refresh();
+  wrap.appendChild(doneBtn); wrap.appendChild(failBtn);
+  return wrap;
+}
+
+function buildDailyCard(task, index){
+  const card = document.createElement('div');
+  card.className = 'daily-card card3d';
+  const done = nodeIsDone(task);
+  const failed = nodeIsFailed(task);
+
+  const mainRow = document.createElement('div');
+  mainRow.className = 'task-main-row';
+  mainRow.innerHTML = `
+    <div class="move-btns">
+      <button class="mv-up" ${index===0?'disabled':''}>▲</button>
+      <button class="mv-down" ${index===state.dailyTasks.length-1?'disabled':''}>▼</button>
+    </div>
+    <div class="item-name ${done?'done':failed?'failed':''}"></div>`;
+  mainRow.querySelector('.item-name').textContent = task.name;
+  mainRow.querySelector('.mv-up').addEventListener('click', ()=>{ if(index>0){ [state.dailyTasks[index-1],state.dailyTasks[index]]=[state.dailyTasks[index],state.dailyTasks[index-1]]; saveState(); renderDaily(); } });
+  mainRow.querySelector('.mv-down').addEventListener('click', ()=>{ if(index<state.dailyTasks.length-1){ [state.dailyTasks[index+1],state.dailyTasks[index]]=[state.dailyTasks[index],state.dailyTasks[index+1]]; saveState(); renderDaily(); } });
+  const statusBtns = buildStatusBtns(task, task.subtasks.length>0, ()=>{ updateHistoryToday(); saveState(); renderDaily(); });
+  mainRow.insertBefore(statusBtns, mainRow.querySelector('.item-name'));
+  mainRow.appendChild(buildAlarmControl(task, ()=>{saveState();}, false));
+  mainRow.appendChild(makeEditBtn(()=>{
+    const nameEl = mainRow.querySelector('.item-name');
+    startInlineEdit(nameEl, task.name, (v)=>{ task.name=v; saveState(); renderDaily(); }, ()=>renderDaily());
+  }));
+
+  const addChipBtn = document.createElement('button');
+  addChipBtn.className = 'chip-add-btn';
+  addChipBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  addChipBtn.addEventListener('click', ()=>{
+    let addRow = card.querySelector('.chip-add-row-toggle');
+    if(addRow){ addRow.querySelector('input').focus(); return; }
+    const row = document.createElement('div');
+    row.className = 'chip-add-row chip-add-row-toggle';
+    row.innerHTML = `<input type="text" placeholder="زیرمجموعه جدید..."><button>+</button>`;
+    const inp = row.querySelector('input');
+    const doAdd = ()=>{ const v=inp.value.trim(); if(!v) return; task.subtasks.push({id:uid(),name:v,status:null,alarm:null,alarmFired:false}); saveState(); renderDaily(); };
+    row.querySelector('button').addEventListener('click', doAdd);
+    inp.addEventListener('keydown', e=>{ if(e.key==='Enter') doAdd(); });
+    let chipsRow = card.querySelector('.chips-row');
+    if(!chipsRow){ chipsRow = document.createElement('div'); chipsRow.className='chips-row'; card.insertBefore(chipsRow, card.querySelector('.eng-panel')||null); }
+    chipsRow.appendChild(row);
+    setTimeout(()=>inp.focus(), 30);
+  });
+  mainRow.appendChild(addChipBtn);
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'btn-del'; delBtn.textContent = '✕';
+  delBtn.addEventListener('click', ()=>{
+    deleteWithUndo(state.dailyTasks, task.id, 'کار روزانه حذف شد', ()=>{ updateHistoryToday(); renderDaily(); });
+  });
+  mainRow.appendChild(delBtn);
+
+  card.appendChild(mainRow);
+
+  if(task.subtasks.length>0){
+    const chipsRow = document.createElement('div');
+    chipsRow.className = 'chips-row';
+    task.subtasks.forEach(sub=>{
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.innerHTML = `<div class="chip-name ${sub.status==='done'?'done':sub.status==='failed'?'failed':''}"></div>`;
+      chip.querySelector('.chip-name').textContent = sub.name;
+      const chipStatusBtns = buildStatusBtns(sub, false, ()=>{ updateHistoryToday(); saveState(); renderDaily(); });
+      chip.insertBefore(chipStatusBtns, chip.firstChild);
+      chip.appendChild(buildAlarmControl(sub, ()=>{saveState();}, false));
+      chip.appendChild(makeEditBtn(()=>{
+        const nameEl = chip.querySelector('.chip-name');
+        startInlineEdit(nameEl, sub.name, (v)=>{ sub.name=v; saveState(); renderDaily(); }, ()=>renderDaily());
+      }));
+      const cdel = document.createElement('button');
+      cdel.className='btn-del'; cdel.textContent='✕';
+      cdel.addEventListener('click', ()=>{ deleteWithUndo(task.subtasks, sub.id, 'زیرمجموعه حذف شد', renderDaily); });
+      chip.appendChild(cdel);
+      chipsRow.appendChild(chip);
+    });
+    card.appendChild(chipsRow);
+  }
+
+  if(task.isEnglish){
+    const isOpen = openEnglishPanels.has(task.id);
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'eng-toggle-btn' + (isOpen?' open':'');
+    toggleBtn.innerHTML = `<span>📖 کلمات و جملات امروز</span><span class="chev">▾</span>`;
+    toggleBtn.addEventListener('click', ()=>{
+      if(openEnglishPanels.has(task.id)) openEnglishPanels.delete(task.id);
+      else openEnglishPanels.add(task.id);
+      renderDaily();
+    });
+    card.appendChild(toggleBtn);
+    if(isOpen){ card.appendChild(buildEnglishPanel(task)); }
+  }
+
+  return card;
+}
+
+function renderDaily(){
+  const list = document.getElementById('dailyList');
+  list.innerHTML = '';
+  updateHistoryToday();
+  renderSuggestions();
+  if(activeSec==='daily') renderTitleBadge();
+  if(state.dailyTasks.length===0){
+    list.innerHTML = '<div class="empty card3d"><span class="emoji">🌤️</span>هنوز کار روزانه‌ای اضافه نکردی. از پیشنهادهای بالا هم می‌تونی انتخاب کنی</div>';
+    return;
+  }
+  state.dailyTasks.forEach((task,i)=>{ list.appendChild(buildDailyCard(task, i)); });
+}
+document.getElementById('dailyAddBtn').addEventListener('click', ()=>{
+  const input = document.getElementById('dailyInput');
+  const val = input.value.trim();
+  if(!val) return;
+  addDailyTask(val);
+  input.value='';
+});
+document.getElementById('dailyInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('dailyAddBtn').click(); });
+
+/* ===== Shopping ===== */
+let shopSearchQuery = '';
+function shopTotal(){
+  return state.shopping.reduce((sum,i)=>{ const p = parseFloat(faDigitsToEn(i.price||'').replace(/[^0-9.]/g,'')); return sum + (isNaN(p)?0:p); }, 0);
+}
+function buildShopRow(item){
+  const el = document.createElement('div');
+  el.className = 'item card3d';
+  const nameEl = document.createElement('div');
+  nameEl.className = 'item-name' + (item.bought?' done':'');
+  nameEl.textContent = item.name;
+  const check = document.createElement('div');
+  check.className = 'check' + (item.bought?' done':'');
+  check.textContent = item.bought?'✓':'';
+  check.addEventListener('click', ()=>{ item.bought = !item.bought; saveState(); renderShop(); });
+  el.appendChild(check);
+  el.appendChild(nameEl);
+  if(item.qty){ const q = document.createElement('div'); q.className='item-qty'; q.textContent=item.qty; el.appendChild(q); }
+  if(item.price){ const p = document.createElement('div'); p.className='item-price'; p.textContent=item.price; el.appendChild(p); }
+  el.appendChild(makeEditBtn(()=>{
+    startInlineEdit(nameEl, item.name, (v)=>{ item.name=v; saveState(); renderShop(); }, ()=>renderShop());
+  }));
+  const del = document.createElement('button');
+  del.className='btn-del'; del.textContent='✕';
+  del.addEventListener('click', ()=>{ deleteWithUndo(state.shopping, item.id, 'کالا حذف شد', renderShop); });
+  el.appendChild(del);
+  return wrapSwipe(el, ()=>{ deleteWithUndo(state.shopping, item.id, 'کالا حذف شد', renderShop); });
+}
+function renderShop(){
+  const list = document.getElementById('shopList');
+  list.innerHTML = '';
+  if(activeSec==='shopping') renderTitleBadge();
+  shopSearchQuery = wireSearchToggle('shopSearchRow','shopSearch', 5, state.shopping.length, (e)=>{ shopSearchQuery = e.target.value.trim(); renderShop(); });
+
+  const totalCard = document.getElementById('shopTotalCard');
+  const total = shopTotal();
+  if(total>0){ totalCard.style.display='flex'; document.getElementById('shopTotalAmt').textContent = toFa(total.toLocaleString('en-US')); }
+  else totalCard.style.display='none';
+
+  const filtered = state.shopping.filter(i=>matchesSearch(i.name, shopSearchQuery));
+  if(state.shopping.length===0){
+    list.innerHTML = '<div class="empty card3d"><span class="emoji">🧺</span>لیست خریدت خالیه</div>';
+    return;
+  }
+  if(filtered.length===0){
+    list.innerHTML = '<div class="empty card3d"><span class="emoji">🔍</span>چیزی پیدا نشد</div>';
+    return;
+  }
+  filtered.forEach(item=> list.appendChild(buildShopRow(item)));
+}
+document.getElementById('shopAddBtn').addEventListener('click', ()=>{
+  const input = document.getElementById('shopInput');
+  const qtyInput = document.getElementById('shopQty');
+  const priceInput = document.getElementById('shopPrice');
+  const val = input.value.trim();
+  if(!val) return;
+  state.shopping.push({id:uid(), name:val, qty:qtyInput.value.trim(), price:priceInput.value.trim(), bought:false});
+  input.value=''; qtyInput.value=''; priceInput.value='';
+  saveState(); renderShop();
+});
+document.getElementById('shopInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('shopAddBtn').click(); });
+function restrictToNumeric(el){
+  el.addEventListener('input', ()=>{
+    let v = faDigitsToEn(el.value).replace(/[^0-9.]/g,'');
+    const firstDot = v.indexOf('.');
+    if(firstDot!==-1) v = v.slice(0,firstDot+1) + v.slice(firstDot+1).replace(/\./g,'');
+    el.value = v;
+  });
+}
+restrictToNumeric(document.getElementById('shopQty'));
+restrictToNumeric(document.getElementById('shopPrice'));
+
+/* ===== Long/Short term table (folders + linear list + calendar reminder) ===== */
+const PRIORITY_LABEL = { urgent:'فوری', important:'مهم' };
+const termSearchQuery = { shortTerm:'', longTerm:'' };
+const termUI = {
+  shortTerm: { closedFolders: new Set(), activeTab: 'all' },
+  longTerm: { closedFolders: new Set(), activeTab: 'all' }
+};
+function buildTaskRow(task, onToggle, onDeleteImmediate, onRename){
+  const el = document.createElement('div');
+  el.className = 'item card3d';
+  const check = document.createElement('div');
+  check.className = 'check' + (task.done?' done':'');
+  check.textContent = task.done?'✓':'';
+  check.addEventListener('click', onToggle);
+  el.appendChild(check);
+  const nameEl = document.createElement('div');
+  nameEl.className = 'item-name' + (task.done?' done':'');
+  nameEl.textContent = task.name;
+  el.appendChild(nameEl);
+  if(task.priority && PRIORITY_LABEL[task.priority]){
+    const badge = document.createElement('div');
+    badge.className = 'priority-badge ' + task.priority;
+    badge.textContent = PRIORITY_LABEL[task.priority];
+    el.appendChild(badge);
+  }
+  el.appendChild(buildAlarmControl(task, ()=>{ saveState(); }, true));
+  el.appendChild(makeEditBtn(()=>{ startInlineEdit(nameEl, task.name, (v)=>onRename(v), ()=>onRename(null)); }));
+  const del = document.createElement('button');
+  del.className='btn-del'; del.textContent='✕';
+  del.addEventListener('click', onDeleteImmediate);
+  el.appendChild(del);
+  return wrapSwipe(el, onDeleteImmediate);
+}
+
+function folderSelectId(key){ return key==='shortTerm' ? 'shortFolderSelect' : 'longFolderSelect'; }
+function populateFolderSelect(key){
+  const sel = document.getElementById(folderSelectId(key));
+  if(!sel) return;
+  const current = sel.value;
+  const folders = state[key].folders || [];
+  sel.innerHTML = '<option value="">بدون پوشه</option>' + folders.map(f=>`<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+  sel.value = folders.some(f=>f.id===current) ? current : '';
+}
+
+function renderFolderManageList(key){
+  const listId = key==='shortTerm' ? 'shortFolderManageList' : 'longFolderManageList';
+  const list = document.getElementById(listId);
+  const col = state[key];
+  const containerId = key==='shortTerm' ? 'shortList' : 'longList';
+  list.innerHTML = '';
+  if(col.folders.length===0){
+    list.innerHTML = '<div class="folder-manage-empty">هنوز پوشه‌ای نساختی</div>';
+    return;
+  }
+  col.folders.forEach(folder=>{
+    const row = document.createElement('div');
+    row.className = 'folder-manage-row';
+    const nameEl = document.createElement('div');
+    nameEl.className = 'fname';
+    nameEl.textContent = '🗂️ ' + folder.name;
+    row.appendChild(nameEl);
+    const cnt = document.createElement('div');
+    cnt.className = 'fcnt';
+    cnt.textContent = col.tasks.filter(t=>t.folderId===folder.id).length + ' کار';
+    row.appendChild(cnt);
+    row.appendChild(makeEditBtn(()=>{
+      startInlineEdit(nameEl, folder.name, (v)=>{
+        folder.name = v; saveState(); renderFolderManageList(key); populateFolderSelect(key); renderTermColumn(key, containerId);
+      }, ()=>renderFolderManageList(key));
+    }));
+    const del = document.createElement('button');
+    del.className='btn-del'; del.textContent='✕';
+    del.addEventListener('click', ()=>{
+      if(!confirm(`پوشه «${folder.name}» حذف بشه؟ کارهای داخلش به «بدون پوشه» منتقل می‌شن.`)) return;
+      col.tasks.forEach(t=>{ if(t.folderId===folder.id) t.folderId = null; });
+      col.folders = col.folders.filter(f=>f.id!==folder.id);
+      termUI[key].closedFolders.delete(folder.id);
+      if(termUI[key].activeTab===folder.id) termUI[key].activeTab='all';
+      saveState(); renderFolderManageList(key); populateFolderSelect(key); renderTermColumn(key, containerId);
+    });
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+
+function renderTermColumn(key, containerId){
+  const col = state[key];
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  const searchRowId = key==='shortTerm' ? 'shortSearchRow' : 'longSearchRow';
+  const searchInputId = key==='shortTerm' ? 'shortSearch' : 'longSearch';
+  termSearchQuery[key] = wireSearchToggle(searchRowId, searchInputId, 5, col.tasks.length, (e)=>{ termSearchQuery[key] = e.target.value.trim(); renderTermColumn(key, containerId); });
+  if(col.tasks.length===0){
+    el.innerHTML = '<div class="empty card3d" style="padding:20px 8px;"><span class="emoji" style="font-size:24px;">🗂️</span>خالیه</div>';
+    return;
+  }
+  const filtered = col.tasks.filter(t=>matchesSearch(t.name, termSearchQuery[key]));
+  if(filtered.length===0){
+    el.innerHTML = '<div class="empty card3d" style="padding:20px 8px;"><span class="emoji" style="font-size:24px;">🔍</span>چیزی پیدا نشد</div>';
+    return;
+  }
+  const onToggle = task=>{ task.done = !task.done; saveState(); renderTermColumn(key, containerId); };
+  const onDelete = task=>{ deleteWithUndo(col.tasks, task.id, 'کار حذف شد', ()=>renderTermColumn(key, containerId)); };
+  const onRename = (task,v)=>{ if(v) task.name = v; saveState(); renderTermColumn(key, containerId); };
+
+  const mode = state.termViewMode[key] || 'accordion';
+  const hasFolders = col.folders.length > 0;
+
+  if(!hasFolders || mode==='accordion'){
+    // ===== Accordion view: unfiled tasks first (no header), then each folder as a collapsible group =====
+    const unfiled = filtered.filter(t=>!t.folderId || !col.folders.some(f=>f.id===t.folderId));
+    unfiled.forEach(task=>{
+      el.appendChild(buildTaskRow(task, ()=>onToggle(task), ()=>onDelete(task), (v)=>onRename(task,v)));
+    });
+    col.folders.forEach(folder=>{
+      const tasksInFolder = filtered.filter(t=>t.folderId===folder.id);
+      if(tasksInFolder.length===0 && termSearchQuery[key]) return;
+      const group = document.createElement('div');
+      group.className = 'folder-group';
+      const isOpen = !termUI[key].closedFolders.has(folder.id);
+      const head = document.createElement('div');
+      head.className = 'folder-head' + (isOpen?' open':'');
+      head.innerHTML = `<span class="chev">▸</span><span class="fi">🗂️ ${escapeHtml(folder.name)}</span><span class="fc">${tasksInFolder.length}</span>`;
+      head.addEventListener('click', ()=>{
+        if(termUI[key].closedFolders.has(folder.id)) termUI[key].closedFolders.delete(folder.id);
+        else termUI[key].closedFolders.add(folder.id);
+        renderTermColumn(key, containerId);
+      });
+      group.appendChild(head);
+      if(isOpen){
+        const body = document.createElement('div');
+        body.className = 'folder-body';
+        if(tasksInFolder.length===0){
+          body.innerHTML = '<div class="empty card3d" style="padding:14px 8px;font-size:12px;">این پوشه خالیه</div>';
+        } else {
+          tasksInFolder.forEach(task=>{
+            body.appendChild(buildTaskRow(task, ()=>onToggle(task), ()=>onDelete(task), (v)=>onRename(task,v)));
+          });
+        }
+        group.appendChild(body);
+      }
+      el.appendChild(group);
+    });
+  } else {
+    // ===== Tabs view: horizontal folder tabs + flat filtered list =====
+    if(!col.folders.some(f=>f.id===termUI[key].activeTab) && termUI[key].activeTab!=='all' && termUI[key].activeTab!=='none'){
+      termUI[key].activeTab = 'all';
+    }
+    const tabs = document.createElement('div');
+    tabs.className = 'folder-tabs';
+    const allTab = document.createElement('button');
+    allTab.className = 'folder-tab' + (termUI[key].activeTab==='all' ? ' active':'');
+    allTab.textContent = `همه (${filtered.length})`;
+    allTab.addEventListener('click', ()=>{ termUI[key].activeTab='all'; renderTermColumn(key, containerId); });
+    tabs.appendChild(allTab);
+    const noneCount = filtered.filter(t=>!t.folderId).length;
+    const noneTab = document.createElement('button');
+    noneTab.className = 'folder-tab' + (termUI[key].activeTab==='none' ? ' active':'');
+    noneTab.textContent = `بدون پوشه (${noneCount})`;
+    noneTab.addEventListener('click', ()=>{ termUI[key].activeTab='none'; renderTermColumn(key, containerId); });
+    tabs.appendChild(noneTab);
+    col.folders.forEach(folder=>{
+      const cnt = filtered.filter(t=>t.folderId===folder.id).length;
+      const tab = document.createElement('button');
+      tab.className = 'folder-tab' + (termUI[key].activeTab===folder.id ? ' active':'');
+      tab.textContent = `🗂️ ${folder.name} (${cnt})`;
+      tab.addEventListener('click', ()=>{ termUI[key].activeTab=folder.id; renderTermColumn(key, containerId); });
+      tabs.appendChild(tab);
+    });
+    el.appendChild(tabs);
+
+    let visible;
+    if(termUI[key].activeTab==='all') visible = filtered;
+    else if(termUI[key].activeTab==='none') visible = filtered.filter(t=>!t.folderId);
+    else visible = filtered.filter(t=>t.folderId===termUI[key].activeTab);
+
+    if(visible.length===0){
+      el.innerHTML += '<div class="empty card3d" style="padding:20px 8px;"><span class="emoji" style="font-size:24px;">🗂️</span>این پوشه خالیه</div>';
+    } else {
+      visible.forEach(task=>{
+        el.appendChild(buildTaskRow(task, ()=>onToggle(task), ()=>onDelete(task), (v)=>onRename(task,v)));
+      });
+    }
+  }
+}
+
+function setupFolderControls(key){
+  const manageBtnId = key==='shortTerm' ? 'shortFolderManageBtn' : 'longFolderManageBtn';
+  const panelId = key==='shortTerm' ? 'shortFolderPanel' : 'longFolderPanel';
+  const newInputId = key==='shortTerm' ? 'shortNewFolderInput' : 'longNewFolderInput';
+  const newBtnId = key==='shortTerm' ? 'shortNewFolderBtn' : 'longNewFolderBtn';
+  const viewToggleId = key==='shortTerm' ? 'shortViewToggle' : 'longViewToggle';
+  const containerId = key==='shortTerm' ? 'shortList' : 'longList';
+
+  const manageBtn = document.getElementById(manageBtnId);
+  const panel = document.getElementById(panelId);
+  manageBtn.addEventListener('click', ()=>{
+    const on = panel.style.display !== 'none';
+    panel.style.display = on ? 'none' : 'block';
+    manageBtn.classList.toggle('on', !on);
+    if(!on) renderFolderManageList(key);
+  });
+  document.getElementById(newBtnId).addEventListener('click', ()=>{
+    const input = document.getElementById(newInputId);
+    const name = input.value.trim();
+    if(!name) return;
+    state[key].folders.push({id:uid(), name});
+    input.value='';
+    saveState(); renderFolderManageList(key); populateFolderSelect(key); renderTermColumn(key, containerId);
+  });
+  document.getElementById(newInputId).addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById(newBtnId).click(); });
+
+  const viewToggle = document.getElementById(viewToggleId);
+  const btns = viewToggle.querySelectorAll('.view-toggle-btn');
+  function refreshViewToggle(){
+    const mode = state.termViewMode[key] || 'accordion';
+    btns.forEach(b=> b.classList.toggle('active', b.dataset.mode===mode));
+  }
+  btns.forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.termViewMode[key] = b.dataset.mode;
+      saveState(); refreshViewToggle(); renderTermColumn(key, containerId);
+    });
+  });
+  refreshViewToggle();
+  populateFolderSelect(key);
+}
+
+function setupColumn(key, inputId, addBtnId, containerId, calToggleId, calRevealId, calInputId, priorityId){
+  const calToggle = document.getElementById(calToggleId);
+  const calReveal = document.getElementById(calRevealId);
+  calToggle.addEventListener('click', ()=>{
+    const on = calReveal.style.display !== 'none';
+    calReveal.style.display = on ? 'none' : 'flex';
+    calToggle.classList.toggle('on', !on);
+  });
+  document.getElementById(addBtnId).addEventListener('click', ()=>{
+    const input = document.getElementById(inputId);
+    const calInput = document.getElementById(calInputId);
+    const priorityInput = document.getElementById(priorityId);
+    const folderInput = document.getElementById(folderSelectId(key));
+    const val = input.value.trim();
+    if(!val) return;
+    const task = {id:uid(), name:val, done:false, reminder: calInput.value? new Date(calInput.value).toISOString() : null, notified:false, priority: priorityInput ? priorityInput.value : '', folderId: folderInput && folderInput.value ? folderInput.value : null};
+    state[key].tasks.push(task);
+    input.value=''; calInput.value=''; calReveal.style.display='none'; calToggle.classList.remove('on');
+    if(priorityInput) priorityInput.value='';
+    saveState(); renderTermColumn(key, containerId);
+    if(document.getElementById(key==='shortTerm'?'shortFolderPanel':'longFolderPanel').style.display!=='none') renderFolderManageList(key);
+  });
+  document.getElementById(inputId).addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById(addBtnId).click(); });
+}
+setupColumn('shortTerm','shortInput','shortAddBtn','shortList','shortCalToggle','shortCalReveal','shortReminderInput','shortPriority');
+setupColumn('longTerm','longInput','longAddBtn','longList','longCalToggle','longCalReveal','longReminderInput','longPriority');
+setupFolderControls('shortTerm');
+setupFolderControls('longTerm');
+
+
+/* ===== Notes ===== */
+function toggleNoteReveal(open){
+  const reveal = document.getElementById('noteReminderReveal');
+  const shown = reveal.style.display !== 'none';
+  const next = open !== undefined ? open : !shown;
+  reveal.style.display = next ? 'block' : 'none';
+  document.getElementById('reminderToggleBtn').classList.toggle('on', next);
+  document.getElementById('calendarToggleBtn').classList.toggle('on', next);
+  return next;
+}
+document.getElementById('reminderToggleBtn').addEventListener('click', ()=> toggleNoteReveal());
+document.getElementById('calendarToggleBtn').addEventListener('click', ()=>{
+  const nowOpen = toggleNoteReveal();
+  if(nowOpen){
+    const inp = document.getElementById('noteReminder');
+    inp.focus();
+    if(inp.showPicker){ try{ inp.showPicker(); }catch(e){} }
+  }
+});
+document.getElementById('colorToggleBtn').addEventListener('click', function(){
+  const reveal = document.getElementById('noteColorReveal');
+  const on = reveal.style.display !== 'none';
+  reveal.style.display = on ? 'none' : 'block';
+  this.classList.toggle('on', !on);
+});
+let selectedNoteColor = '';
+const colorDotHex = {'':'linear-gradient(160deg,var(--card-hi),var(--card))', rose:'#c1504d', amber:'#c8973f', green:'#5fa877', blue:'#5f8fc7', purple:'#9670c7'};
+document.querySelectorAll('#noteColorRow .color-dot').forEach(dot=>{
+  dot.addEventListener('click', ()=>{
+    document.querySelectorAll('#noteColorRow .color-dot').forEach(d=>d.classList.remove('sel'));
+    dot.classList.add('sel');
+    selectedNoteColor = dot.dataset.color;
+    document.getElementById('noteColorIndicator').style.background = colorDotHex[selectedNoteColor];
+  });
+});
+let noteSearchQuery = '';
+function buildNoteCard(note){
+  const el = document.createElement('div');
+  el.className = 'note-card card3d';
+  const del = document.createElement('button');
+  del.className='btn-del'; del.textContent='✕';
+  const editBtn = makeEditBtn(()=>startNoteEdit());
+  editBtn.style.position='absolute'; editBtn.style.top='15px'; editBtn.style.left='53px';
+  del.addEventListener('click', ()=>{ deleteWithUndo(state.notes, note.id, 'یادداشت حذف شد', renderNotes); });
+  const header = document.createElement('div');
+  header.className = 'note-header';
+  header.style.paddingInlineEnd = '68px';
+  const dotEl = document.createElement('span');
+  dotEl.className = 'note-dot' + (note.color ? ' c-'+note.color : '');
+  const titleEl = document.createElement('div');
+  titleEl.className = 'note-title';
+  titleEl.textContent = note.title || 'بدون عنوان';
+  header.appendChild(dotEl); header.appendChild(titleEl);
+  const textEl = document.createElement('div');
+  textEl.className = 'note-text';
+  textEl.textContent = note.text;
+  const footer = document.createElement('div');
+  footer.className = 'note-footer';
+  const timeStr = note.createdAt ? new Date(note.createdAt).toLocaleDateString('fa-IR', {month:'short', day:'numeric'}) : '';
+  footer.innerHTML = `<span class="note-time">${timeStr}</span>`;
+  if(note.reminder){
+    const isPast = new Date(note.reminder) < new Date();
+    const dt = new Date(note.reminder).toLocaleString('fa-IR', {weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+    footer.innerHTML += `<div class="note-reminder ${isPast?'past':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg> ${dt}</div>`;
+  }
+  el.appendChild(del); el.appendChild(editBtn); el.appendChild(header); el.appendChild(textEl); el.appendChild(footer);
+
+  function startNoteEdit(){
+    el.innerHTML = '';
+    const titleInput = document.createElement('input');
+    titleInput.className = 'edit-input'; titleInput.style.marginBottom='8px'; titleInput.value = note.title||'';
+    const textInput = document.createElement('textarea');
+    textInput.className = 'edit-input'; textInput.rows = 3; textInput.style.width='100%'; textInput.value = note.text||'';
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'save-note'; saveBtn.style.marginTop='8px'; saveBtn.textContent = 'ذخیره';
+    saveBtn.addEventListener('click', ()=>{
+      note.title = titleInput.value.trim(); note.text = textInput.value.trim();
+      saveState(); renderNotes();
+    });
+    el.appendChild(titleInput); el.appendChild(textInput); el.appendChild(saveBtn);
+  }
+  return wrapSwipe(el, ()=>{ deleteWithUndo(state.notes, note.id, 'یادداشت حذف شد', renderNotes); });
+}
+function renderNotes(){
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+  noteSearchQuery = wireSearchToggle('noteSearchRow','noteSearch', 4, state.notes.length, (e)=>{ noteSearchQuery = e.target.value.trim(); renderNotes(); });
+  if(state.notes.length===0){
+    list.innerHTML = '<div class="empty card3d"><span class="emoji">🗒️</span>هنوز یادداشتی ننوشتی</div>';
+    return;
+  }
+  const sorted = [...state.notes].filter(n=>matchesSearch((n.title||'')+' '+(n.text||''), noteSearchQuery)).sort((a,b)=>{
+    if(a.reminder && b.reminder) return new Date(a.reminder) - new Date(b.reminder);
+    if(a.reminder) return -1;
+    if(b.reminder) return 1;
+    return (b.createdAt||0) - (a.createdAt||0);
+  });
+  if(sorted.length===0){
+    list.innerHTML = '<div class="empty card3d"><span class="emoji">🔍</span>چیزی پیدا نشد</div>';
+    return;
+  }
+  sorted.forEach(note=> list.appendChild(buildNoteCard(note)));
+}
+document.getElementById('noteSaveBtn').addEventListener('click', ()=>{
+  const title = document.getElementById('noteTitle').value.trim();
+  const text = document.getElementById('noteText').value.trim();
+  const reminder = document.getElementById('noteReminder').value;
+  if(!title && !text) return;
+  state.notes.push({id:uid(), title, text, createdAt: Date.now(), reminder: reminder? new Date(reminder).toISOString() : null, notified:false, color: selectedNoteColor});
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteText').value='';
+  document.getElementById('noteReminder').value='';
+  toggleNoteReveal(false);
+  document.getElementById('noteColorReveal').style.display='none';
+  document.getElementById('colorToggleBtn').classList.remove('on');
+  document.querySelectorAll('#noteColorRow .color-dot').forEach(d=>d.classList.remove('sel'));
+  document.querySelector('#noteColorRow .color-dot[data-color=""]').classList.add('sel');
+  document.getElementById('noteColorIndicator').style.background = colorDotHex[''];
+  selectedNoteColor = '';
+  saveState(); renderNotes();
+});
+
+/* ===== Analytics (saved history -> weekly / monthly / yearly performance) ===== */
+let anPeriod = 'week';
+function pctForKey(key){
+  const h = state.dailyHistory[key];
+  return (h && h.total>0) ? Math.round((h.done/h.total)*100) : 0;
+}
+function hasDataForKey(key){ return !!(state.dailyHistory[key] && state.dailyHistory[key].total>0); }
+function renderPeriodChart(){
+  const chart = document.getElementById('weekChart');
+  const titleEl = document.getElementById('chartTitle');
+  const summaryEl = document.getElementById('anPeriodSummary');
+  chart.innerHTML = '';
+  chart.classList.toggle('dense', anPeriod==='month');
+
+  if(anPeriod==='week'){
+    titleEl.textContent = '۷ روز اخیر';
+    let sum=0, cnt=0;
+    for(let i=6;i>=0;i--){
+      const d = new Date(); d.setDate(d.getDate()-i);
+      const key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      const p = pctForKey(key);
+      if(hasDataForKey(key)){ sum+=p; cnt++; }
+      const wrap = document.createElement('div');
+      wrap.className = 'week-bar-wrap';
+      wrap.innerHTML = `<div class="week-bar-track"><div class="week-bar-fill" style="height:${p}%"></div></div><div class="wl">${d.toLocaleDateString('fa-IR',{weekday:'short'})}</div>`;
+      chart.appendChild(wrap);
+    }
+    summaryEl.textContent = cnt>0 ? `میانگین این هفته: ${toFa(Math.round(sum/cnt))}٪` : 'هنوز داده‌ای برای این بازه ثبت نشده';
+  } else if(anPeriod==='month'){
+    titleEl.textContent = '۳۰ روز اخیر';
+    let sum=0, cnt=0;
+    for(let i=29;i>=0;i--){
+      const d = new Date(); d.setDate(d.getDate()-i);
+      const key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      const p = pctForKey(key);
+      if(hasDataForKey(key)){ sum+=p; cnt++; }
+      const wrap = document.createElement('div');
+      wrap.className = 'week-bar-wrap mini';
+      wrap.innerHTML = `<div class="week-bar-track"><div class="week-bar-fill" style="height:${p}%"></div></div>`;
+      chart.appendChild(wrap);
+    }
+    summaryEl.textContent = cnt>0 ? `میانگین این ماه: ${toFa(Math.round(sum/cnt))}٪ (${toFa(cnt)} روز ثبت‌شده)` : 'هنوز داده‌ای برای این بازه ثبت نشده';
+  } else {
+    titleEl.textContent = '۱۲ ماه اخیر';
+    let sum=0, cnt=0;
+    for(let i=11;i>=0;i--){
+      const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-i);
+      const y = d.getFullYear(), m = d.getMonth();
+      const daysInMonth = new Date(y, m+1, 0).getDate();
+      let mSum=0, mCnt=0;
+      for(let day=1; day<=daysInMonth; day++){
+        const key = y+'-'+(m+1)+'-'+day;
+        if(hasDataForKey(key)){ mSum += pctForKey(key); mCnt++; }
+      }
+      const p = mCnt>0 ? Math.round(mSum/mCnt) : 0;
+      if(mCnt>0){ sum+=p; cnt++; }
+      const wrap = document.createElement('div');
+      wrap.className = 'week-bar-wrap';
+      wrap.innerHTML = `<div class="week-bar-track"><div class="week-bar-fill" style="height:${p}%"></div></div><div class="wl">${d.toLocaleDateString('fa-IR',{month:'short'})}</div>`;
+      chart.appendChild(wrap);
+    }
+    summaryEl.textContent = cnt>0 ? `میانگین سالانه (بر اساس ماه‌های دارای داده): ${toFa(Math.round(sum/cnt))}٪` : 'هنوز داده‌ای برای این بازه ثبت نشده';
+  }
+}
+document.querySelectorAll('.period-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    anPeriod = btn.dataset.period;
+    renderPeriodChart();
+  });
+});
+function renderAnalytics(){
+  const now = new Date();
+  document.getElementById('anWeekday').textContent = now.toLocaleDateString('fa-IR', {weekday:'long'});
+  document.getElementById('anShamsi').textContent = now.toLocaleDateString('fa-IR', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('anGregorian').textContent = now.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+
+  const total = state.dailyTasks.length;
+  const done = countTopLevelProgress();
+  const pct = total>0 ? Math.round((done/total)*100) : 0;
+  document.getElementById('anPct').textContent = toFa(pct)+'٪';
+  document.getElementById('anRing').style.background = `conic-gradient(var(--accent) ${pct}%, rgba(255,255,255,0.07) 0)`;
+  document.getElementById('anDoneCount').textContent = toFa(done)+'/'+toFa(total);
+
+  // streak
+  let streak = 0;
+  for(let i=0;i<365;i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const key = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    const h = state.dailyHistory[key];
+    if(i===0){ if(!h || h.total===0 || h.done<h.total) break; streak++; continue; }
+    if(h && h.total>0 && h.done>=h.total) streak++; else break;
+  }
+  document.getElementById('anStreak').textContent = toFa(streak);
+
+  renderPeriodChart();
+
+  // task list
+  const listEl = document.getElementById('anTaskList');
+  listEl.innerHTML = '';
+  if(total===0){
+    listEl.innerHTML = '<div class="empty card3d"><span class="emoji">📋</span>هنوز کار روزانه‌ای نداری</div>';
+  } else {
+    state.dailyTasks.forEach(t=>{
+      const isDone = nodeIsDone(t);
+      const row = document.createElement('div');
+      row.className = 'an-list-item card3d';
+      row.innerHTML = `<div class="dot ${isDone?'on':'off'}"></div><div class="nm ${isDone?'':'off'}">${escapeHtml(t.name)}</div>`;
+      listEl.appendChild(row);
+    });
+  }
+}
+
+/* ===== Calendar ===== */
+let calAnchor = new Date();
+function getPersianYMD(date){
+  const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date);
+  const obj={}; parts.forEach(p=>{ if(p.type!=='literal') obj[p.type]=p.value; });
+  return { y:parseInt(faDigitsToEn(obj.year)), m:parseInt(faDigitsToEn(obj.month)), d:parseInt(faDigitsToEn(obj.day)) };
+}
+function findMonthFirstDay(anchorDate){
+  let d = new Date(anchorDate);
+  const target = getPersianYMD(d);
+  for(let i=0;i<35;i++){
+    const cur = getPersianYMD(d);
+    if(cur.d===1) return d;
+    d.setDate(d.getDate()-1);
+  }
+  return d;
+}
+function buildMonthDates(firstDay){
+  const dates = [];
+  const startYM = getPersianYMD(firstDay);
+  let d = new Date(firstDay);
+  for(let i=0;i<32;i++){
+    const cur = getPersianYMD(d);
+    if(cur.m !== startYM.m || cur.y !== startYM.y) break;
+    dates.push(new Date(d));
+    d.setDate(d.getDate()+1);
+  }
+  return dates;
+}
+function calKeyFor(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+let selectedCalDate = null;
+function renderCalendar(){
+  const firstDay = findMonthFirstDay(calAnchor);
+  const monthDates = buildMonthDates(firstDay);
+  const ym = getPersianYMD(firstDay);
+  const monthName = firstDay.toLocaleDateString('fa-IR', {month:'long', year:'numeric'});
+  document.getElementById('calTitle').textContent = monthName;
+
+  // JS getDay(): Sun=0..Sat=6. Persian week order: Sat,Sun,Mon,Tue,Wed,Thu,Fri
+  const jsDay = firstDay.getDay();
+  const leading = (jsDay + 1) % 7; // Sat->0
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  for(let i=0;i<leading;i++){ const c = document.createElement('div'); c.className='cal-cell blank'; grid.appendChild(c); }
+  const todayKey = todayStr();
+  monthDates.forEach(d=>{
+    const key = calKeyFor(d);
+    const pymd = getPersianYMD(d);
+    const cell = document.createElement('div');
+    let cls = 'cal-cell';
+    if(key===todayKey) cls += ' today';
+    if(state.calendarReminders[key] && state.calendarReminders[key].length>0) cls += ' has-reminder';
+    if(selectedCalDate && calKeyFor(selectedCalDate)===key) cls += ' selected';
+    cell.className = cls;
+    cell.textContent = toFa(pymd.d);
+    cell.addEventListener('click', ()=>{ selectedCalDate = new Date(d); renderCalendar(); renderCalReminderPanel(); });
+    grid.appendChild(cell);
+  });
+  renderCalReminderPanel();
+}
+function renderCalReminderPanel(){
+  const label = document.getElementById('calSelectedLabel');
+  const list = document.getElementById('calReminderList');
+  list.innerHTML = '';
+  if(!selectedCalDate){
+    label.textContent = 'یه روز رو از تقویم انتخاب کن تا یادآوری اضافه کنی';
+    return;
+  }
+  const key = calKeyFor(selectedCalDate);
+  label.textContent = selectedCalDate.toLocaleDateString('fa-IR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const items = state.calendarReminders[key] || [];
+  if(items.length===0){
+    list.innerHTML = '<div style="padding:8px 2px; font-size:12px; color:var(--text-dim2);">یادآوری‌ای برای این روز ثبت نشده</div>';
+    return;
+  }
+  items.forEach(r=>{
+    const el = document.createElement('div');
+    el.className = 'cal-reminder-item';
+    el.innerHTML = `<div class="txt">${escapeHtml(r.text)}</div><button>✕</button>`;
+    el.querySelector('button').addEventListener('click', ()=>{
+      state.calendarReminders[key] = (state.calendarReminders[key]||[]).filter(x=>x.id!==r.id);
+      saveState(); renderCalendar();
+    });
+    list.appendChild(el);
+  });
+}
+document.getElementById('calReminderAddBtn').addEventListener('click', ()=>{
+  if(!selectedCalDate) return;
+  const input = document.getElementById('calReminderInput');
+  const val = input.value.trim();
+  if(!val) return;
+  const key = calKeyFor(selectedCalDate);
+  state.calendarReminders[key] = state.calendarReminders[key] || [];
+  state.calendarReminders[key].push({id:uid(), text:val, createdAt:Date.now()});
+  input.value = '';
+  saveState(); renderCalendar();
+});
+document.getElementById('calReminderInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('calReminderAddBtn').click(); });
+document.getElementById('calPrev').addEventListener('click', ()=>{
+  const firstDay = findMonthFirstDay(calAnchor);
+  const prevAnchor = new Date(firstDay); prevAnchor.setDate(prevAnchor.getDate()-1);
+  calAnchor = prevAnchor;
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', ()=>{
+  const firstDay = findMonthFirstDay(calAnchor);
+  const monthDates = buildMonthDates(firstDay);
+  const nextAnchor = new Date(monthDates[monthDates.length-1]); nextAnchor.setDate(nextAnchor.getDate()+1);
+  calAnchor = nextAnchor;
+  renderCalendar();
+});
+
+/* ===== Notifications ===== */
+function refreshNotifBanner(){
+  const banner = document.getElementById('notifBanner');
+  if('Notification' in window && Notification.permission === 'default') banner.style.display = 'flex';
+  else banner.style.display = 'none';
+}
+document.getElementById('notifBtn').addEventListener('click', async ()=>{
+  if('Notification' in window){ await Notification.requestPermission(); refreshNotifBanner(); }
+});
+function allTermTasks(){
+  const arr = [];
+  ['longTerm','shortTerm'].forEach(key=>{
+    state[key].tasks.forEach(t=>arr.push(t));
+  });
+  return arr;
+}
+setInterval(()=>{
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  const now = new Date();
+  const hm = nowHM();
+  let changed = false;
+
+  state.notes.forEach(note=>{
+    if(note.reminder && !note.notified && new Date(note.reminder) <= now){
+      new Notification(note.title || 'یادآوری', { body: note.text || '' });
+      note.notified = true; changed = true;
+    }
+  });
+  state.dailyTasks.forEach(task=>{
+    if(task.alarm===hm && !task.alarmFired){ new Notification('یادآوری روزانه', {body:task.name}); task.alarmFired=true; changed=true; }
+    task.subtasks.forEach(sub=>{
+      if(sub.alarm===hm && !sub.alarmFired){ new Notification('یادآوری روزانه', {body:sub.name}); sub.alarmFired=true; changed=true; }
+    });
+  });
+  allTermTasks().forEach(task=>{
+    if(task.reminder && !task.notified && new Date(task.reminder) <= now){
+      new Notification('یادآوری کار', {body:task.name}); task.notified = true; changed = true;
+    }
+  });
+
+  if(changed){ saveState(); renderNotes(); renderDaily(); }
+}, 20000);
+
+/* ===== Utils ===== */
+function escapeHtml(str){ const div = document.createElement('div'); div.textContent = str || ''; return div.innerHTML; }
+function toFa(n){ const map = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'}; return String(n).split('').map(c=>map[c]!==undefined?map[c]:c).join(''); }
+
+function renderAll(){
+  renderDate(); renderTitleBadge(); renderDaily(); renderShop();
+  renderTermColumn('longTerm','longList'); renderTermColumn('shortTerm','shortList');
+  renderNotes(); refreshNotifBanner();
+}
+
+loadState();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
